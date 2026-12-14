@@ -34,6 +34,29 @@ An introduction to the RALPH technique pioneered by George Bentley—a powerful 
 
 </details>
 
+<details open>
+  <summary>2026</summary>
+
+2026: Coding agents, harnesses and what comes after text.
+
+### 🎬 GDG DevFest Gurugram 2026: Lights, Camera, Harness
+
+#### Lights, Camera, Harness: The Next Primitive for Coding Agents
+
+• 📊 [Slides](https://docs.mixster.dev/agentic-video-primitive/)  
+• 🎞️ [Film of the slides](https://docs.mixster.dev/agentic-video-primitive/film/)  
+• 🧩 [Artifacts built for the talk](https://docs.mixster.dev/agentic-video-primitive/artifacts/)  
+• 💻 [Source](https://github.com/vipulgupta2048/agentic-video-primitive)  
+• 📍 Gurugram, India, opening talk of the tech track
+
+A history of coding agent primitives: autocomplete, chat, tools, skills and the harness, then documents, images, voice, diagrams and motion. It ends with a live demo where Command Code makes a film from one prompt, and the reveal that the deck itself was a film.
+
+**Highlight:** the whole deck is plain HTML, CSS and JS built with Command Code, and the same HTML renders to video.
+
+---
+
+</details>
+
 <details>
   <summary>2025</summary>
 
