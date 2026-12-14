@@ -33,6 +33,18 @@ A history of coding agent primitives: autocomplete, chat, tools, skills and the 
 
 **Highlight:** the whole deck is plain HTML, CSS and JS built with Command Code, and the same HTML renders to video.
 
+<details open>
+  <summary>From the room</summary>
+
+![Vipul Gupta presenting the tweet about AI tricking developers into writing documentation at GDG DevFest Gurugram 2026](./img/devfest-gurugram/talk-tweet-slide.webp)
+
+|                                                                                              |                                                                                              |
+| :------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: |
+| ![Ghost text autocomplete slide, 2021](./img/devfest-gurugram/talk-autocomplete.webp)        | ![Tool calls slide: we gave the agent hands](./img/devfest-gurugram/talk-tool-calls.webp)    |
+| ![Harness slide: the wrapper around the model](./img/devfest-gurugram/talk-harness.webp)     | ![The modern agentic loop slide](./img/devfest-gurugram/talk-agentic-loop.webp)              |
+
+</details>
+
 **Audience feedback (23 responses):** 15 rated the quality a 10 out of 10, and 14 gave the same score for how well they grasped the concepts. On pacing, 11 said "I was mesmerized", 11 said "Just right" and 1 said "Too fast".
 
 |                                                                      |                                                                      |                                                                     |
