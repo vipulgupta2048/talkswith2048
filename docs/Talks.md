@@ -53,6 +53,12 @@ A history of coding agent primitives: autocomplete, chat, tools, skills and the 
 
 **Highlight:** the whole deck is plain HTML, CSS and JS built with Command Code, and the same HTML renders to video.
 
+**Audience feedback (23 responses):** 15 rated the quality a 10 out of 10, and 14 gave the same score for how well they grasped the concepts. On pacing, 11 said "I was mesmerized", 11 said "Just right" and 1 said "Too fast".
+
+|                                                                      |                                                                      |                                                                     |
+| :------------------------------------------------------------------: | :------------------------------------------------------------------: | :-----------------------------------------------------------------: |
+| ![Feedback chart: how would you rate the quality of the presentation](./img/devfest-gurugram/feedback-quality.webp) | ![Feedback chart: how well were you able to grasp the concepts](./img/devfest-gurugram/feedback-grasp.webp) | ![Feedback chart: how did you find the pacing](./img/devfest-gurugram/feedback-pacing.webp) |
+
 ---
 
 </details>
