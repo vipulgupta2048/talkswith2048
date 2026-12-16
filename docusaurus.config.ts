@@ -46,7 +46,7 @@ const config = {
 
   // Additional performance optimizations
   future: {
-    experimental_faster: {
+    faster: {
       swcJsLoader: true,
       swcJsMinimizer: true,
       swcHtmlMinimizer: true,

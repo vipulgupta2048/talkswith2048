@@ -4,6 +4,8 @@
   "compilerOptions": {
     "jsx": "react",
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "strict": false,
     "types": ["docusaurus-plugin-sass"]
   }
 }
