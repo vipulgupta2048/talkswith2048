@@ -19,26 +19,6 @@ From local meetups to global conferences, I've aimed to weave technical concepts
 
 ---
 
-### 🔄 Claude Code New Delhi Meetup
-#### Ralphing Around with Claude Code
-
-• 📊 [Slides](#)  
-• 📝 [Feedback](#)  
-• 📸 [Event Photos](#)  
-
-An introduction to the RALPH technique pioneered by George Bentley—a powerful methodology for running Claude Code in autonomous loops to maximize productivity while you're away from the keyboard. This session covers how to structure prompts, set up guardrails, and let Claude Code iterate on your codebase overnight, waking up to pull requests ready for review.
-
-**Highlight:** Live demonstration of setting up a RALPH loop to tackle a real feature request, showing how developers can get more done while they sleep.
-
----
-
-</details>
-
-<details open>
-  <summary>2026</summary>
-
-2026: Coding agents, harnesses and what comes after text.
-
 ### 🎬 GDG DevFest Gurugram 2026: Lights, Camera, Harness
 
 #### Lights, Camera, Harness: The Next Primitive for Coding Agents
@@ -53,11 +33,36 @@ A history of coding agent primitives: autocomplete, chat, tools, skills and the 
 
 **Highlight:** the whole deck is plain HTML, CSS and JS built with Command Code, and the same HTML renders to video.
 
+<details open>
+  <summary>From the room</summary>
+
+![Vipul Gupta presenting the tweet about AI tricking developers into writing documentation at GDG DevFest Gurugram 2026](./img/devfest-gurugram/talk-tweet-slide.webp)
+
+|                                                                                              |                                                                                              |
+| :------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: |
+| ![Ghost text autocomplete slide, 2021](./img/devfest-gurugram/talk-autocomplete.webp)        | ![Tool calls slide: we gave the agent hands](./img/devfest-gurugram/talk-tool-calls.webp)    |
+| ![Harness slide: the wrapper around the model](./img/devfest-gurugram/talk-harness.webp)     | ![The modern agentic loop slide](./img/devfest-gurugram/talk-agentic-loop.webp)              |
+
+</details>
+
 **Audience feedback (23 responses):** 15 rated the quality a 10 out of 10, and 14 gave the same score for how well they grasped the concepts. On pacing, 11 said "I was mesmerized", 11 said "Just right" and 1 said "Too fast".
 
 |                                                                      |                                                                      |                                                                     |
 | :------------------------------------------------------------------: | :------------------------------------------------------------------: | :-----------------------------------------------------------------: |
 | ![Feedback chart: how would you rate the quality of the presentation](./img/devfest-gurugram/feedback-quality.webp) | ![Feedback chart: how well were you able to grasp the concepts](./img/devfest-gurugram/feedback-grasp.webp) | ![Feedback chart: how did you find the pacing](./img/devfest-gurugram/feedback-pacing.webp) |
+
+---
+
+### 🔄 Claude Code New Delhi Meetup
+#### Ralphing Around with Claude Code
+
+• 📊 [Slides](#)  
+• 📝 [Feedback](#)  
+• 📸 [Event Photos](#)  
+
+An introduction to the RALPH technique pioneered by George Bentley—a powerful methodology for running Claude Code in autonomous loops to maximize productivity while you're away from the keyboard. This session covers how to structure prompts, set up guardrails, and let Claude Code iterate on your codebase overnight, waking up to pull requests ready for review.
+
+**Highlight:** Live demonstration of setting up a RALPH loop to tackle a real feature request, showing how developers can get more done while they sleep.
 
 ---
 
