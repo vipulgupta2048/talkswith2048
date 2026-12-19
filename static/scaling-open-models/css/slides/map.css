@@ -1,0 +1,4 @@
+/* map: balance two-line stop titles (no lone "cheap") */
+#map .kstep h3 { text-wrap: balance; }
+/* map: lift the timeline 40px so it sits in the optical middle between the heading and the handle */
+#map .kstep, #map .kline-axis { translate: 0 -40px; }

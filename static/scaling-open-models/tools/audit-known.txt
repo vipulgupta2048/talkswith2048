@@ -1,0 +1,59 @@
+# Fix findings that are deliberate. One per line: slide id, then check name. Used by tools/audit.sh.
+countdown near-miss   # the digit 1 is nudged 10px so its ink, not its advance box, sits on the dial centre
+# Noida deck: center-on-partner pairs a block with the background glow or a timeline dot, not a real partner
+moe center-on-partner
+peak center-on-partner
+cache center-on-partner
+cracks center-on-partner
+local-honest center-on-partner
+upbound center-on-partner
+india-gap center-on-partner
+stat-spend center-on-partner
+csv-cli center-on-partner
+decoder center-on-partner
+swe-verified center-on-partner
+map center-on-partner
+fork center-on-partner
+hook-rupee margins   # the rupee sign has a wide left bearing; its ink sits on 128
+stat-78 near-miss    # big number nudged 8px so its ink, not its box, sits on 128
+stat-78 margins
+repair-stat near-miss
+repair-stat margins
+cover unexpected-wrap   # tier chips are two lines on purpose
+composio near-miss      # bar labels are right-aligned
+tb41 near-miss
+month near-miss
+meme-uno center-in-container   # rotated caption, 4.6px
+hook-bill consistency
+akita center-on-partner
+stat-78 center-on-partner
+cover near-miss         # router sits 10px below centre so the prompt line above it clears the chip
+stmt-local consistency
+stmt-permission consistency
+stmt-close consistency
+per-request near-miss
+# Qwen chapter: the Qwen lockup and icon nodes are paired with the background glow or the row below; not real partners
+q-res-swe caption-center
+q-res-swe even-spacing
+q-res-swe center-on-partner
+q-timeline center-on-partner
+q-timeline even-spacing
+q-res-gate center-on-partner
+q-res-stack center-on-partner
+q-retrieval caption-center
+q-retrieval center-on-partner
+q-what center-on-partner
+q-range center-on-partner
+qwen-card center-on-partner
+q-tiers center-on-partner
+q-offerings center-on-partner
+q-cc-price center-on-partner
+q-cc-price near-miss
+q-res-next center-on-partner
+ram center-on-partner
+meme-disaster center-on-partner
+install center-on-partner
+demo-2 center-on-partner
+stmt-local center-on-partner
+ctx-compact center-on-partner
+q-name center-on-partner

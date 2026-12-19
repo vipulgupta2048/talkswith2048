@@ -1,0 +1,18 @@
+/* q-range: total vs active parameters, log-log; dense models on the diagonal, mixture of experts below it */
+#q-range .qr-plot { pointer-events: none; }
+#q-range .gr line { stroke: #26262f; stroke-width: 2; }
+#q-range .tk { font-family: var(--mono); font-size: 24px; fill: #8b8a99; }
+#q-range .ax { font-family: var(--mono); font-size: 24px; fill: #b9b8c9; }
+#q-range .dense { fill: none; stroke: #4a4a58; stroke-width: 3; stroke-dasharray: 10 10; }
+#q-range .dlab { font-family: var(--mono); font-size: 22px; fill: #8b8a99; }
+#q-range .pt { transform-box: fill-box; transform-origin: center; }
+#q-range .pt circle { fill: var(--blue-m); fill-opacity: .9; }
+#q-range .pt .nm { font-weight: 700; font-size: 28px; fill: #f2f1ee; }
+#q-range .pt .vl { font-family: var(--mono); font-size: 22px; fill: #b9b8c9; }
+#q-range .pt.k-new circle { fill: var(--blue); filter: drop-shadow(0 0 16px rgba(141, 137, 247, .9)); }
+#q-range .pt.k-newapi circle { fill: #09090b; stroke: var(--blue); stroke-width: 6; }
+#q-range .pt.k-new .nm, #q-range .pt.k-newapi .nm { fill: var(--blue); }
+#q-range .pt circle.halo { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 4 6; filter: none; }
+#q-range .qr-key { display: flex; flex-direction: column; gap: 10px; font-family: var(--mono); font-size: 22px; color: #b9b8c9; }
+#q-range .qr-key i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin-right: 12px; vertical-align: -4px; }
+#q-range .kk-o { background: var(--blue-m); } #q-range .kk-a { border: 5px solid var(--blue); } #q-range .kk-n { background: var(--blue); box-shadow: 0 0 12px var(--blue); }

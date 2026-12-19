@@ -1,0 +1,8 @@
+#stat-spend .ss-lab { font-weight: 800; font-size: 56px; margin: 0; }
+#stat-spend .ss-bar { display: flex; gap: 6px; height: 130px; }
+#stat-spend .ss-bar span { display: flex; align-items: center; padding: 0 28px; border-radius: 16px; transform-origin: left center; min-width: 0; }
+#stat-spend .ss-bar b { font-family: var(--mono); font-size: 34px; white-space: nowrap; }
+#stat-spend .ss-o, #stat-spend i.ss-o { background: linear-gradient(90deg, #22a35d, var(--green-m)); color: #06140c; }
+#stat-spend .ss-c, #stat-spend i.ss-c { background: #3a3a44; color: #f2f1ee; }
+#stat-spend .ss-key { font-size: 28px; color: #b9b8c9; }
+#stat-spend .ss-key i { display: inline-block; width: 24px; height: 24px; border-radius: 6px; vertical-align: -4px; margin-right: 10px; }

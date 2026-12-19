@@ -1,0 +1,3 @@
+/* sources: list starts clear of the heading and ends above the page number */
+#sources .srcs li { margin-bottom: 10px; }
+#sources .srcs { font-size: 25px; line-height: 1.3; } #sources .srcs li { margin-bottom: 8px; }

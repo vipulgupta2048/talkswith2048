@@ -1,0 +1,9 @@
+/* demo-1: room between the act chip and the DEMO tag, a smaller title, and both columns ending above the source/handle zone */
+#demo-1 .kdemo-n { top: 186px; }
+#demo-1 .kdemo-t { top: 246px; font-size: 110px; letter-spacing: -3px; }
+#demo-1 .kdemo-l h3 { font-size: 38px; line-height: 1.18; margin-bottom: 20px; text-wrap: balance; }
+#demo-1 .kdemo-l .kdsetup { font-size: 22px; letter-spacing: 0; white-space: nowrap; margin-bottom: 26px; }
+#demo-1 .kdemo-r { gap: 12px; }
+#demo-1 .kprompt { padding: 16px 28px 18px; }
+#demo-1 .kprompt b { font-size: 22px; margin-bottom: 6px; }
+#demo-1 .kprompt p { font-size: 23px; line-height: 1.35; }

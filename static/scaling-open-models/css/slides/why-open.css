@@ -1,0 +1,3 @@
+/* why-open: equal card heights (the second card's body runs to three lines), balanced body wrap */
+#why-open .kcard { min-height: 380px; }
+#why-open .kcard .kcp { text-wrap: balance; }

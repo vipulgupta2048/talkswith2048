@@ -1,0 +1,29 @@
+/* tool-call: a loop (model -> harness -> your machine -> model) on the left, the raw call on the right */
+#tool-call .tc-node { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+  border-radius: 24px; background: var(--white); border: 2px solid #2e2e38; z-index: 2; }
+#tool-call .tc-node b { font-size: 38px; line-height: 1.2; }
+#tool-call .tc-node span { font-family: var(--mono); font-size: 24px; color: #b9b8c9; }
+#tool-call .tc-model { background: var(--blue-m); border-color: var(--blue-m); box-shadow: 0 0 80px #615ced88; }
+#tool-call .tc-model b { font-family: var(--mono); font-size: 36px; color: #fff; } #tool-call .tc-model span { color: #fff; }
+#tool-call .tc-harn { border-color: var(--green-m); } #tool-call .tc-harn b { color: var(--green-m); }
+#tool-call .tc-tool b { color: var(--yellow); }
+#tool-call .tc-svg { pointer-events: none; overflow: visible; }
+#tool-call .tc-arrow { fill: none; stroke: #8d89f7; stroke-width: 5; stroke-linecap: round; }
+#tool-call .tc-lab { width: 140px; text-align: center; font-size: 26px; color: var(--blue); }
+/* the packet: a green dot that runs the loop through the three node centres */
+#tool-call .tc-loop { width: 752px; height: 488px; pointer-events: none; z-index: 1; }
+#tool-call .tc-dot { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--green-m);
+  box-shadow: 0 0 24px var(--green-m); offset-path: path('M376 60 L602 428 L150 428 Z'); offset-distance: 30%; offset-rotate: 0deg; }
+#tool-call.is-active .tc-dot { animation: tc-run 4.2s linear 1.6s infinite both; }
+@keyframes tc-run { from { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } to { offset-distance: 100%; } }
+/* code cards */
+#tool-call .tc-card { border: 2px solid #2e2e38; border-radius: 22px; background: #050507; overflow: hidden; }
+#tool-call .tc-call { height: 336px; box-sizing: border-box; border-color: var(--blue-m); box-shadow: var(--violet-glow); }
+#tool-call .tc-res { border-color: #3ddc8488; }
+#tool-call .tc-bar { display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-bottom: 2px solid #1f1f26; font-family: var(--mono); font-size: 22px; color: #9a99a8; }
+#tool-call .tc-bar i { width: 14px; height: 14px; border-radius: 50%; background: #3a3a42; }
+#tool-call .tc-bar span { margin-left: 12px; }
+#tool-call pre { margin: 0; font-family: var(--mono); font-size: 28px; line-height: 1.4; padding: 16px 30px 18px; color: var(--ink); white-space: pre; }
+#tool-call .ln { display: block; }
+#tool-call .c-k { color: var(--blue); } #tool-call .c-s { color: #e8e3c8; } #tool-call .c-g { color: var(--green-m); }
+@media (prefers-reduced-motion: reduce) { #tool-call.is-active .tc-dot { animation: none; } }

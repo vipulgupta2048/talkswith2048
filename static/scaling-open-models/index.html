@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling open models for any workload</title>
+<meta name="claude:search" content="An 86-slide animated talk deck on open AI models, coding-agent harnesses and what agent work costs in rupees. Dark slides with violet and green accents, bar charts, terminal demo slides and meme cards. Step through with arrow keys or clicks, like a reveal.js or Keynote presentation.">
+<meta name="description" content="Scaling open models for any workload: a hand-coded HTML slide deck by Vipul Gupta, on why open models plus a good harness cost rupees, not dollars. Click or use the arrow keys; speaker notes open with N.">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 3.5a5 5 0 0 0-4.6 6.9L3.5 16.8 7.2 20.5l6.4-6.4a5 5 0 0 0 6.9-4.6l-3 3-3.3-.9-.9-3.3z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="M3 17l5-5 4 4 3-3 6 5"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+</svg>
+<main class="viewport">
+<div class="stage">
+
+<section class="slide" id="cover" data-act="1" data-title="Scaling open models for any workload">
+<div class="panel"></div>
+<div class="sweep" aria-hidden="true"></div>
+<div class="cv-dots" aria-hidden="true"></div>
+<p class="chip ab act" data-a="fade">Open models · Harnesses · Qwen</p>
+
+<h1 class="ab" data-split="words" style="--cs:450ms;left:128px;top:250px;width:1100px">Scaling<br><span class="mark" data-a="hl" style="--hd:1.1s">open models</span><br>for any workload</h1>
+<p class="ab lede" data-a="blur" style="--i:9;left:128px;top:690px;width:1000px">The harness picks the model, not the hype</p>
+<p class="ab mono byline" data-a="fade" style="--i:11;left:128px;top:880px;width:1100px">Vipul Gupta <span class="sl">/</span> Harness Engineer <span class="sl">/</span> Command Code</p>
+<svg class="ab router" style="left:1090px;top:300px" width="600" height="660" viewBox="0 0 600 660" aria-hidden="true"><g fill="none" stroke-width="6" stroke-linecap="round"><path class="lane" d="M 300 330 C 380 330, 360 150, 470 150" pathLength="1" stroke="var(--green-m)" style="--k:0"/><circle class="pkt" r="9" fill="var(--green-m)" style="--k:0;offset-path:path('M 300 330 C 380 330, 360 150, 470 150')"/><path class="lane" d="M 300 330 C 380 330, 360 330, 470 330" pathLength="1" stroke="var(--blue-m)" style="--k:1"/><circle class="pkt" r="9" fill="var(--blue-m)" style="--k:1;offset-path:path('M 300 330 C 380 330, 360 330, 470 330')"/><path class="lane" d="M 300 330 C 380 330, 360 510, 470 510" pathLength="1" stroke="var(--yellow-m)" style="--k:2"/><circle class="pkt" r="9" fill="var(--yellow-m)" style="--k:2;offset-path:path('M 300 330 C 380 330, 360 510, 470 510')"/></g><path class="feed" d="M 190 -10 L 190 212" stroke="var(--ink)" stroke-width="4" stroke-dasharray="4 12" fill="none"/><circle class="drop" r="11" fill="var(--ink)" style="offset-path:path('M 190 -10 L 190 222')"/><circle class="flash" cx="190" cy="330" r="110" fill="none" stroke="var(--blue)" stroke-width="6"/><circle class="core" cx="190" cy="330" r="110" fill="var(--white)" stroke="var(--blue-m)" stroke-width="4"/><circle class="ring-spin" cx="190" cy="330" r="132" fill="none" stroke="#615ced88" stroke-width="3" stroke-dasharray="6 14"/><text x="190" y="322" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="30" fill="var(--ink)">harness</text><text x="190" y="362" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="22" fill="var(--blue)">/route</text></svg>
+<p class="ab rt-chip chip green" style="--k:0;left:1580px;top:422px"><b>small</b><span>on device</span></p>
+<p class="ab rt-chip chip blue" style="--k:1;left:1580px;top:602px"><b>mid</b><span>open MoE</span></p>
+<p class="ab rt-chip chip yellow" style="--k:2;left:1580px;top:782px"><b>max</b><span>hosted</span></p>
+<aside class="notes">
+OPENING (T+00:00). Let the title sit for three seconds. The lanes on the right are the whole talk in one picture:
+one prompt, one harness, three sizes of open model. Small on your device, a mid open MoE, the hosted max.
+
+First line: "Who here has swapped a closed model for an open one and watched the agent fall apart?"
+
+DEMO: none.
+</aside>
+</section>
+
+<section class="slide" id="bio" data-act="1" data-title="Hi, I’m Vipul">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Starring</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="hero-disc" data-a="pop" style="--i:0" aria-hidden="true"></div>
+<div class="hero" data-a="pop" style="--i:1"><img src="img/vipul.jpg" width="560" height="560" alt="Vipul Gupta speaking at a podium in a black turtleneck, gesturing with one hand"></div>
+<h1 class="ab bio-name" data-a="rise" style="--i:3">Vipul <span class="mark">Gupta</span></h1>
+<p class="ab mono bio-say" data-a="fade" style="--i:4">pronounced We-pull</p>
+<ul class="ab bio-list">
+<li class="g0" style="--k:0">Product Owner @ Command Code</li>
+<li class="g0" style="--k:1">Prev, Ed Tech → Data Engg → IoT → Edge AI</li>
+<li class="g0" style="--k:2">Started Mixster in 2018, got acquired.</li>
+<li class="g0" style="--k:3">Google Cloud Architect</li>
+<li class="gap bx fragment" data-f="1" style="--d:0ms">A decade contributing to open-source, GitHub Star</li>
+<li class="bx fragment" data-f="1" style="--d:150ms">Running GitTogether India, 40k+ devs community</li>
+<li class="bx fragment" data-f="1" style="--d:300ms">Past: PyDelhi, PyCon India (2018-23), GSoC ’18 ’19</li>
+<li class="gap bx fragment" data-f="2" style="--d:0ms">Based in Terminal 3 and mentally in Bir, Himachal Pradesh</li>
+<li class="bx fragment" data-f="2" style="--d:150ms">Actually from Jaipur, living in Noida</li>
+</ul>
+<span class="fragment bio-trigger" data-f="3" aria-hidden="true"></span>
+<figure class="print" style="--r:-2deg;--p:0;left:752px;top:194px;width:238px"><img src="img/proof/github-star-walk.jpg" width="210" height="279" alt="Vipul crouching with a big smile and an open hand pointing at his yellow star, printed with his name, on the GitHub Stars walk of fame"><figcaption>GitHub Star</figcaption></figure>
+<figure class="print" style="--r:2deg;--p:1;left:1050px;top:194px;width:373px"><img src="img/proof/travel-golden-gate-arms-up.jpg" width="345" height="194" alt="Vipul grinning with both arms raised at golden hour, the Golden Gate Bridge glowing orange behind him"><figcaption>Golden Gate, golden hour</figcaption></figure>
+<figure class="print" style="--r:-1.5deg;--p:2;left:1050px;top:490px;width:373px"><img src="img/proof/talk-gittogether-sep2025.jpg" width="345" height="226" alt="Presenting to a full room at a GitTogether meetup, with the GitTogether banner behind"><figcaption>On Stage, Native Habitat</figcaption></figure>
+<figure class="print" style="--r:2deg;--p:3;left:1483px;top:194px;width:238px"><img src="img/proof/travel-cat-red-wall.jpg" width="210" height="280" alt="Vipul in a quilted jacket smiling at the camera against a bright red wall, a tabby cat standing on his lap"><figcaption>Cat approved</figcaption></figure>
+<figure class="print" style="--r:1.5deg;--p:4;left:745px;top:572px;width:252px"><img src="img/proof/github-universe-panel.jpg" width="224" height="149" alt="Vipul sitting between two other panelists, laughing with a drink in his hand, at the GitHub Universe Campus Experts panel"><figcaption>Universe panel</figcaption></figure>
+<figure class="print" style="--r:-2deg;--p:5;left:1476px;top:572px;width:252px"><img src="img/proof/github-octocat-painting.jpg" width="224" height="149" alt="Vipul smiling with his arms crossed next to a framed painting of the GitHub Octocat"><figcaption>With the Octocat</figcaption></figure>
+<p class="ab mono bio-joke" data-a="fade" style="--i:14">Reviews cheesecake in every country I visit.</p>
+<aside class="notes">
+WHO AM I (T+00:20, about 30 seconds). Nothing advances on its own. The slide opens with the first group of bullets on the right (job, Mixster, Google Cloud). Read the first two out loud, skim the rest.
+
+CLICKS (3):
+Click 1: the second group (open source, GitTogether, PyDelhi and PyCon).
+Click 2: the third group, the human part (Terminal 3, Bir, Jaipur). Say it with a grin.
+Click 3: the bullets dissolve and six photo prints land in their place, one after another. Talk over the prints.
+
+"Hi everyone, I'm Vipul, pronounced We-pull. I'm a product owner at Command Code. Before that I spent years making hardware boards test themselves at balena, and a decade running open source communities: PyDelhi, GitTogether and more. Today: how coding agents grew up, one primitive at a time. Stick around for the end."
+
+Bullets are his own words. Smile at the cheesecake line, then move straight on to the map.
+
+SWITCH: the second print is a Golden Gate travel photo. Set JOINED_CARD = True at the top of slides/0110-bio.py to bring back the Joined Command Code card.
+
+CHECK BEFORE THE TALK: if you have better stage photos, swap them in under img/proof/ and edit the prints list in slides/0110-bio.py.
+
+DEMO: none.
+</aside>
+</section>
+
+<section class="slide kit kstate" id="hook-bill" data-act="1" data-title="Your AI bill">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Intro</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab kst" style="left:128px;top:0;width:1664px;height:1080px"><p class="statement" data-split="words" style="font-size:120px">Raise your hand if your AI bill made you <span class="mark" data-a="hl" style="--hd:1.6s">flinch</span> this month.</p><p class="lede kst-sub fragment bx" data-f="1">Keep it up if you still don’t know what one task costs.</p></div>
+<aside class="notes">
+HOOK. Ask the room for hands. Wait. Click once for the second line and watch hands drop. That gap is the talk.
+</aside>
+</section>
+
+<section class="slide kit" id="map" data-act="1" data-title="The route">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Intro</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Four stops</h2></div>
+<div class="ab kline-axis" data-a="grow" style="--i:2;left:128px;top:560px;width:1664px"></div>
+<div class="ab kstep k-red " data-a="rise" style="--i:3;left:128px;top:500px;width:393px"><i></i><p class="mono">01</p><h3>The age of subsidy</h3></div>
+<div class="ab kstep k-open " data-a="rise" style="--i:4;left:551px;top:500px;width:393px"><i></i><p class="mono">02</p><h3>Open models got cheap</h3></div>
+<div class="ab kstep k-warn " data-a="rise" style="--i:5;left:974px;top:500px;width:393px"><i></i><p class="mono">03</p><h3>The harness makes them work</h3></div>
+<div class="ab kstep k-win " data-a="rise" style="--i:6;left:1397px;top:500px;width:393px"><i></i><p class="mono">04</p><h3>Meet Qwen</h3></div>
+<p class="ab ksrc" data-a="fade" style="--i:12"></p>
+<aside class="notes">
+Agenda in one breath. Do not read it. Point at stop 1 and say: and the scary part comes first.
+</aside>
+</section>
+
+<section class="slide kit ksect" id="act5" data-act="4" data-title="The age of subsidy">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>01 Subsidy</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-orange" aria-hidden="true"></div>
+<p class="ab kbignum" data-a="stamp" style="left:128px;top:166px;font-size:380px;letter-spacing:-12px">01</p>
+<div class="ab sect-text" style="left:128px;bottom:212px;width:1500px">
+  <h2 data-a="flip" style="--i:2;font-size:132px">The age of subsidy</h2>
+  <p class="mono" data-a="type" style="--i:5;font-size:34px;color:var(--blue)">// what your $200 plan really buys, and how long it lasts</p>
+</div>
+<aside class="notes">
+ACT 5. Darker. This is the uncertainty section.
+</aside>
+</section>
+
+<section class="slide kit kbarsl" id="compute" data-act="4" data-title="Compute you get">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>01 Subsidy</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">What a $200 plan buys, at API prices</h2><p class="lede ksub" data-a="fade" style="--i:4">API-equivalent compute a month, maxed out</p></div>
+<div class="ab krow" style="left:128px;top:430px;height:90px;--i:2"><span class="kl" data-a="fade" style="--i:2">ChatGPT Pro $200</span><span class="kb k-warn" data-a="grow" style="--i:2;width:720px"></span><span class="kv" data-a="pop" style="--i:4">~$14,000 · ₹12.9 lakh</span><span class="kn">~70x</span></div>
+<div class="ab krow" style="left:128px;top:534px;height:90px;--i:3"><span class="kl" data-a="fade" style="--i:3">Claude top tier $200</span><span class="kb k-warn" data-a="grow" style="--i:3;width:411px"></span><span class="kv" data-a="pop" style="--i:5">~$8,000 · ₹7.4 lakh</span><span class="kn">~40x</span></div>
+<div class="ab krow" style="left:128px;top:638px;height:90px;--i:4"><span class="kl" data-a="fade" style="--i:4">What you pay</span><span class="kb k-closed" data-a="grow" style="--i:4;width:10px"></span><span class="kv" data-a="pop" style="--i:6">$200 · ₹18,470</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">SemiAnalysis estimate via Tom’s Guide, 17 Jun 2026 (API-equivalent, not what the labs spend; measured before the Ultra rename). Estimate.</p>
+<aside class="notes">
+Not what it costs them, what it would cost you at API prices. That gap is a subsidy.
+</aside>
+</section>
+
+<section class="slide kit" id="meme-paisa" data-act="4" data-title="25 din">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>01 Subsidy</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<figure class="print kmeme" style="--r:-1.2deg;--p:0;--d:0ms;left:256px;top:221px;width:1408px"><div class="mwrap" style="height:582px"><img src="img/memes/templates/paisa-double.png" width="962" height="406" alt=""><span class="mcap m-imp" style="left:2%;top:2%;width:96%;height:22%;font-size:4.2cqw;rotate:0deg">$200 plan, $8,000 at API prices</span></div><figcaption></figcaption></figure>
+<aside class="notes">
+Meme beat. Hindi crowd will get it instantly.
+</aside>
+</section>
+
+<section class="slide kit" id="cracks" data-act="4" data-title="Cracks">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>01 Subsidy</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">The cracks are already showing</h2></div>
+<div class="ab kline-axis" data-a="grow" style="--i:2;left:128px;top:560px;width:1664px"></div>
+<div class="ab kstep k-red fragment bx" data-f="1" style="--i:3;left:128px;top:500px;width:534px"><i></i><p class="mono">29 Aug 2026</p><h3>Claude Code weekly limits cut ~17%</h3></div>
+<div class="ab kstep k-red fragment bx" data-f="2" style="--i:4;left:692px;top:500px;width:534px"><i></i><p class="mono">29 Sep 2026</p><h3>OpenAI announces $200 Pro allowance halved</h3></div>
+<div class="ab kstep k-win fragment bx" data-f="3" style="--i:5;left:1256px;top:500px;width:534px"><i></i><p class="mono">30 Oct 2026</p><h3>OpenAI reverses it after pushback</h3></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">BleepingComputer · The New Stack</p>
+<aside class="notes">
+Four clicks. Limits move every month. Nobody announces the next one in advance.
+</aside>
+</section>
+
+<section class="slide kit" id="fork" data-act="4" data-title="The fork">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>01 Subsidy</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-orange" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Where do token prices go next?</h2><p class="lede ksub" data-a="fade" style="--i:4">nobody knows, and both roads are steep</p></div>
+
+<svg class="ab fk" width="1664" height="340" viewBox="0 0 1664 340" style="left:128px;top:445px" aria-hidden="true">
+  <path d="M3 170 L520 170" stroke="#f2f1ee" stroke-width="6" fill="none" pathLength="1" data-a="draw" style="--i:2"/>
+  <path d="M520 170 C760 170, 820 10, 1180 10" stroke="#ff4d6d" stroke-width="8" fill="none" pathLength="1" data-a="draw" style="--i:5"/>
+  <path d="M520 170 C760 170, 820 330, 1180 330" stroke="#3ddc84" stroke-width="8" fill="none" pathLength="1" data-a="draw" style="--i:7"/>
+  <circle cx="520" cy="170" r="16" fill="#615ced"/>
+  <text x="20" y="140" fill="#b9b8c9" font-family="Roboto Mono" font-size="28">today: subsidised</text>
+</svg>
+<div class="ab fk-l fk-up" data-a="right" style="--i:6;left:1340px;top:386px;width:440px"><b>Subsidies end</b><span>heavy users pay API prices: 13x to 70x today’s plan</span></div>
+<div class="ab fk-l fk-dn" data-a="right" style="--i:8;left:1340px;top:706px;width:440px"><b>Prices keep falling</b><span>~10x cheaper a year (a16z), 9x to 900x by task (Epoch AI)</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Upbound, Jul 2026 · SemiAnalysis via Tom’s Guide, Jun 2026 · a16z "LLMflation", Nov 2024 · Epoch AI inference price trends, Mar 2025</p>
+<aside class="notes">
+The uncertainty slide. Either GPUs and tokens get expensive as subsidies end, or they get much cheaper. Say: we do not know. Then: here is what you can control.
+</aside>
+</section>
+
+<section class="slide kit" id="meme-scheme" data-act="4" data-title="Scheme">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>01 Subsidy</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<figure class="print kmeme" style="--r:-1.2deg;--p:0;--d:0ms;left:400px;top:197px;width:1119px"><div class="mwrap" style="height:610px"><img src="img/memes/templates/scheme-nahi.png" width="962" height="538" alt=""><span class="mcap m-imp" style="left:2%;top:1%;width:96%;height:12%;font-size:3.5cqw;rotate:0deg">Frontier pricing, after the subsidy ends</span></div><figcaption></figcaption></figure>
+<aside class="notes">
+Meme beat.
+</aside>
+</section>
+
+<section class="slide kit" id="why-open" data-act="4" data-title="Why open wins either way">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>01 Subsidy</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Either way, open weights win</h2></div>
+<div class="ab kcard k-open fragment bx" data-f="1" style="left:128px;top:380px;width:386px"><p class="kcb">own</p><h3>the weights</h3><p class="kcp">nobody can reprice a model you downloaded</p></div>
+<div class="ab kcard k-win fragment bx" data-f="2" style="left:554px;top:380px;width:386px"><p class="kcb">many</p><h3>hosts compete</h3><p class="kcp">DeepSeek, Sarvam, OpenRouter: switch hosts in a line</p></div>
+<div class="ab kcard k-warn fragment bx" data-f="3" style="left:980px;top:380px;width:386px"><p class="kcb">₹0</p><h3>per token, on your Mac</h3><p class="kcp">the floor you can always fall back to</p></div>
+<div class="ab kcard k-open fragment bx" data-f="4" style="left:1406px;top:380px;width:386px"><p class="kcb">port</p><h3>the harness</h3><p class="kcp">skills and repair move with you to any model</p></div>
+<aside class="notes">
+Four clicks. This is the payoff of the uncertainty section.
+</aside>
+</section>
+
+<section class="slide kit ksect" id="act1" data-act="1" data-title="Open models got good. And cheap.">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<p class="ab kbignum" data-a="mask" style="left:128px;top:166px;font-size:380px;letter-spacing:-12px">02</p>
+<div class="ab sect-text" style="left:128px;bottom:212px;width:1500px">
+  <h2 data-a="rise" style="--i:2;font-size:132px">Open models got good. And cheap.</h2>
+  <p class="mono" data-a="fade" style="--i:5;font-size:34px;color:var(--blue)">// the price of a token is collapsing</p>
+</div>
+<aside class="notes">
+ACT 1. Calm entrance. One sentence: the open models you ignored last year are now close enough for most of your work.
+</aside>
+</section>
+
+<section class="slide kit" id="stat-78" data-act="1" data-title="78% of tokens">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-green" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:64px;--i:0">Open-weight share of OpenRouter tokens: 31% to 78%</h2></div>
+<div class="ab wf" style="left:128px;top:350px;--d:0.5s"><i class="was" style="--k:0"></i><i class="was" style="--k:1"></i><i class="was" style="--k:2"></i><i class="was" style="--k:3"></i><i class="was" style="--k:4"></i><i class="was" style="--k:5"></i><i class="was" style="--k:6"></i><i class="was" style="--k:7"></i><i class="was" style="--k:8"></i><i class="was" style="--k:9"></i><i class="was" style="--k:10"></i><i class="was" style="--k:11"></i><i class="was" style="--k:12"></i><i class="was" style="--k:13"></i><i class="was" style="--k:14"></i><i class="was" style="--k:15"></i><i class="was" style="--k:16"></i><i class="was" style="--k:17"></i><i class="was" style="--k:18"></i><i class="was" style="--k:19"></i><i class="was" style="--k:20"></i><i class="was" style="--k:21"></i><i class="was" style="--k:22"></i><i class="was" style="--k:23"></i><i class="was" style="--k:24"></i><i class="was" style="--k:25"></i><i class="was" style="--k:26"></i><i class="was" style="--k:27"></i><i class="was" style="--k:28"></i><i class="was" style="--k:29"></i><i class="was" style="--k:30"></i><i class="" style="--k:31"></i><i class="" style="--k:32"></i><i class="" style="--k:33"></i><i class="" style="--k:34"></i><i class="" style="--k:35"></i><i class="" style="--k:36"></i><i class="" style="--k:37"></i><i class="" style="--k:38"></i><i class="" style="--k:39"></i><i class="" style="--k:40"></i><i class="" style="--k:41"></i><i class="" style="--k:42"></i><i class="" style="--k:43"></i><i class="" style="--k:44"></i><i class="" style="--k:45"></i><i class="" style="--k:46"></i><i class="" style="--k:47"></i><i class="" style="--k:48"></i><i class="" style="--k:49"></i><i class="" style="--k:50"></i><i class="" style="--k:51"></i><i class="" style="--k:52"></i><i class="" style="--k:53"></i><i class="" style="--k:54"></i><i class="" style="--k:55"></i><i class="" style="--k:56"></i><i class="" style="--k:57"></i><i class="" style="--k:58"></i><i class="" style="--k:59"></i><i class="" style="--k:60"></i><i class="" style="--k:61"></i><i class="" style="--k:62"></i><i class="" style="--k:63"></i><i class="" style="--k:64"></i><i class="" style="--k:65"></i><i class="" style="--k:66"></i><i class="" style="--k:67"></i><i class="" style="--k:68"></i><i class="" style="--k:69"></i><i class="" style="--k:70"></i><i class="" style="--k:71"></i><i class="" style="--k:72"></i><i class="" style="--k:73"></i><i class="" style="--k:74"></i><i class="" style="--k:75"></i><i class="" style="--k:76"></i><i class="" style="--k:77"></i><i class="" style="--k:78"></i><i class="" style="--k:79"></i><i class="" style="--k:80"></i><i class="" style="--k:81"></i><i class="" style="--k:82"></i><i class="" style="--k:83"></i><i class="" style="--k:84"></i><i class="" style="--k:85"></i><i class="" style="--k:86"></i><i class="" style="--k:87"></i><i class="" style="--k:88"></i><i class="" style="--k:89"></i><i class="" style="--k:90"></i><i class="" style="--k:91"></i><i class="" style="--k:92"></i><i class="" style="--k:93"></i><i class="" style="--k:94"></i><i class="" style="--k:95"></i><i class="" style="--k:96"></i><i class="" style="--k:97"></i><i class="" style="--k:98"></i><i class="" style="--k:99"></i></div>
+<p class="ab wf-big was" data-a="pop" style="--i:3;left:128px;top:735px">31%</p>
+<p class="ab wf-lab" data-a="fade" style="--i:4;left:328px;top:770px">Dec 2025</p>
+<div class="ab wf" style="left:760px;top:350px;--d:1.7s"><i class="now" style="--k:0"></i><i class="now" style="--k:1"></i><i class="now" style="--k:2"></i><i class="now" style="--k:3"></i><i class="now" style="--k:4"></i><i class="now" style="--k:5"></i><i class="now" style="--k:6"></i><i class="now" style="--k:7"></i><i class="now" style="--k:8"></i><i class="now" style="--k:9"></i><i class="now" style="--k:10"></i><i class="now" style="--k:11"></i><i class="now" style="--k:12"></i><i class="now" style="--k:13"></i><i class="now" style="--k:14"></i><i class="now" style="--k:15"></i><i class="now" style="--k:16"></i><i class="now" style="--k:17"></i><i class="now" style="--k:18"></i><i class="now" style="--k:19"></i><i class="now" style="--k:20"></i><i class="now" style="--k:21"></i><i class="now" style="--k:22"></i><i class="now" style="--k:23"></i><i class="now" style="--k:24"></i><i class="now" style="--k:25"></i><i class="now" style="--k:26"></i><i class="now" style="--k:27"></i><i class="now" style="--k:28"></i><i class="now" style="--k:29"></i><i class="now" style="--k:30"></i><i class="now" style="--k:31"></i><i class="now" style="--k:32"></i><i class="now" style="--k:33"></i><i class="now" style="--k:34"></i><i class="now" style="--k:35"></i><i class="now" style="--k:36"></i><i class="now" style="--k:37"></i><i class="now" style="--k:38"></i><i class="now" style="--k:39"></i><i class="now" style="--k:40"></i><i class="now" style="--k:41"></i><i class="now" style="--k:42"></i><i class="now" style="--k:43"></i><i class="now" style="--k:44"></i><i class="now" style="--k:45"></i><i class="now" style="--k:46"></i><i class="now" style="--k:47"></i><i class="now" style="--k:48"></i><i class="now" style="--k:49"></i><i class="now" style="--k:50"></i><i class="now" style="--k:51"></i><i class="now" style="--k:52"></i><i class="now" style="--k:53"></i><i class="now" style="--k:54"></i><i class="now" style="--k:55"></i><i class="now" style="--k:56"></i><i class="now" style="--k:57"></i><i class="now" style="--k:58"></i><i class="now" style="--k:59"></i><i class="now" style="--k:60"></i><i class="now" style="--k:61"></i><i class="now" style="--k:62"></i><i class="now" style="--k:63"></i><i class="now" style="--k:64"></i><i class="now" style="--k:65"></i><i class="now" style="--k:66"></i><i class="now" style="--k:67"></i><i class="now" style="--k:68"></i><i class="now" style="--k:69"></i><i class="now" style="--k:70"></i><i class="now" style="--k:71"></i><i class="now" style="--k:72"></i><i class="now" style="--k:73"></i><i class="now" style="--k:74"></i><i class="now" style="--k:75"></i><i class="now" style="--k:76"></i><i class="now" style="--k:77"></i><i class="" style="--k:78"></i><i class="" style="--k:79"></i><i class="" style="--k:80"></i><i class="" style="--k:81"></i><i class="" style="--k:82"></i><i class="" style="--k:83"></i><i class="" style="--k:84"></i><i class="" style="--k:85"></i><i class="" style="--k:86"></i><i class="" style="--k:87"></i><i class="" style="--k:88"></i><i class="" style="--k:89"></i><i class="" style="--k:90"></i><i class="" style="--k:91"></i><i class="" style="--k:92"></i><i class="" style="--k:93"></i><i class="" style="--k:94"></i><i class="" style="--k:95"></i><i class="" style="--k:96"></i><i class="" style="--k:97"></i><i class="" style="--k:98"></i><i class="" style="--k:99"></i></div>
+<p class="ab wf-big now" data-a="pop" style="--i:6;left:760px;top:735px">78%</p>
+<p class="ab wf-lab" data-a="fade" style="--i:7;left:960px;top:770px">Nov 2026</p>
+<p class="ab wf-note lede" data-a="rise" style="--i:9;left:1320px;top:400px;width:472px">Each square is 1% of all tokens on OpenRouter.<br><br>Developers already moved. <span class="mark" data-a="hl" style="--hd:2.6s">The bill did not.</span></p>
+<p class="ab ksrc" data-a="fade" style="--i:12">OpenRouter, State of AI 2026: open-weight token share, week of 23 Nov 2026 vs week of 1 Dec 2025</p>
+<aside class="notes">
+Developers already voted with their tokens. 31 to 78 in a year. Let the right grid fill, then say: and yet, next slide.
+</aside>
+</section>
+
+<section class="slide kit" id="stat-spend" data-act="1" data-title="Tokens vs spend">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Volume went open. Money did not.</h2></div>
+<p class="ab ss-lab" data-a="fade" style="--i:2;left:128px;top:414px">Tokens</p>
+<div class="ab ss-bar" style="left:400px;top:380px;width:1392px"><span class="ss-o" data-a="grow" style="--i:3;flex:78"><b>78% open</b></span><span class="ss-c" data-a="grow" style="--i:4;flex:22"><b>22% closed</b></span></div>
+<p class="ab ss-lab" data-a="fade" style="--i:6;left:128px;top:594px">Spend</p>
+<div class="ab ss-bar" style="left:400px;top:560px;width:1392px"><span class="ss-o" data-a="grow" style="--i:7;flex:25"><b>~25% open</b></span><span class="ss-c" data-a="grow" style="--i:8;flex:75"><b>~75% closed</b></span></div>
+<p class="ab ss-key mono" data-a="fade" style="--i:10;left:400px;top:740px"><i class="ss-o"></i> open-weight models &nbsp;&nbsp;&nbsp; <i class="ss-c"></i> closed models</p>
+<p class="ab ksrc" data-a="fade" style="--i:12">OpenRouter, State of AI 2026: share of tokens and share of spend</p>
+<aside class="notes">
+The twist: most tokens are open, most money still goes to closed models. Somebody is overpaying, usually for work an open model could do.
+</aside>
+</section>
+
+<section class="slide kit" id="india-gap" data-act="1" data-title="The India gap">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">India says open. India ships closed.</h2></div>
+<div class="ab kvs k-open" data-a="left" style="--i:2;left:128px;top:380px;width:760px"><p class="kvb">79%</p><p class="kvl">of Indian devs call open models a full or partial substitute</p></div>
+<p class="ab kvmid" data-a="pop" style="--i:4">vs</p>
+<div class="ab kvs k-warn" data-a="right" style="--i:5;left:1032px;top:380px;width:760px"><p class="kvb">12%</p><p class="kvl">of builders run open weights (74% mainly closed APIs)</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">The Dialogue study via OpenSourceForU, 20 Aug 2026 (sample size not stated) · Activate survey of 244 builders, 3 Feb 2026 (9% Western + 3% Chinese open weights)</p>
+<aside class="notes">
+Talk vs production. This talk is about closing that gap with numbers, not slogans.
+</aside>
+</section>
+
+<section class="slide kit kbarsl" id="price-bars" data-act="1" data-title="Output price">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">₹ per 1M output tokens</h2></div>
+<div class="ab krow" style="left:128px;top:330px;height:78px;--i:2"><span class="kl" data-a="fade" style="--i:2">DeepSeek V4.1 Flash</span><span class="kb k-win" data-a="grow" style="--i:2;width:15px"></span><span class="kv" data-a="pop" style="--i:4">₹55</span><span class="kn">off-peak</span></div>
+<div class="ab krow" style="left:128px;top:422px;height:78px;--i:3"><span class="kl" data-a="fade" style="--i:3">DeepSeek V4.1 Flash</span><span class="kb k-open" data-a="grow" style="--i:3;width:29px"></span><span class="kv" data-a="pop" style="--i:5">₹111</span><span class="kn">peak hours</span></div>
+<div class="ab krow" style="left:128px;top:514px;height:78px;--i:4"><span class="kl" data-a="fade" style="--i:4">Claude Sonnet 5.5</span><span class="kb k-warn" data-a="grow" style="--i:4;width:245px"></span><span class="kv" data-a="pop" style="--i:6">₹924</span></div>
+<div class="ab krow" style="left:128px;top:606px;height:78px;--i:5"><span class="kl" data-a="fade" style="--i:5">Claude Opus 5.5</span><span class="kb k-red" data-a="grow" style="--i:5;width:490px"></span><span class="kv" data-a="pop" style="--i:7">₹1,847</span><span class="kn">33x off-peak Flash</span></div>
+<div class="ab krow" style="left:128px;top:698px;height:78px;--i:6"><span class="kl" data-a="fade" style="--i:6">GPT-6.3 Astra</span><span class="kb k-pink" data-a="grow" style="--i:6;width:980px"></span><span class="kv" data-a="pop" style="--i:8">₹3,695</span><span class="kn">67x</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">DeepSeek, Anthropic and OpenAI API pricing pages, read 18 Dec 2026. USD/INR 92.37.</p>
+<aside class="notes">
+Output tokens are the expensive part. Flash off-peak is 33x cheaper than Opus 5.5, 67x cheaper than Astra.
+</aside>
+</section>
+
+<section class="slide kit" id="tb41" data-act="1" data-title="Terminal-Bench 4.1">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:64px;--i:0">Terminal-Bench 4.1: accuracy vs cost per test</h2></div>
+<svg class="ab tbs" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0" aria-hidden="true">
+<g class="gr" data-a="fade" style="--i:1"><line x1="330" y1="330" x2="330" y2="730"/><text class="tk" x="330" y="770" text-anchor="middle">$0.5</text><line x1="587" y1="330" x2="587" y2="730"/><text class="tk" x="587" y="770" text-anchor="middle">$1</text><line x1="845" y1="330" x2="845" y2="730"/><text class="tk" x="845" y="770" text-anchor="middle">$2</text><line x1="1185" y1="330" x2="1185" y2="730"/><text class="tk" x="1185" y="770" text-anchor="middle">$5</text><line x1="1443" y1="330" x2="1443" y2="730"/><text class="tk" x="1443" y="770" text-anchor="middle">$10</text><line x1="1700" y1="330" x2="1700" y2="730"/><text class="tk" x="1700" y="770" text-anchor="middle">$20</text><line x1="330" y1="730" x2="1700" y2="730"/><text class="tk" x="312" y="739" text-anchor="end">40%</text><line x1="330" y1="616" x2="1700" y2="616"/><text class="tk" x="312" y="625" text-anchor="end">50%</text><line x1="330" y1="501" x2="1700" y2="501"/><text class="tk" x="312" y="510" text-anchor="end">60%</text><line x1="330" y1="387" x2="1700" y2="387"/><text class="tk" x="312" y="396" text-anchor="end">70%</text></g>
+<text class="ax" x="1700" y="810" text-anchor="end">cost per test, log scale →</text>
+<text class="ax" x="330" y="306" text-anchor="start">↑ accuracy</text>
+<g class="pt k-closed" data-a="pop" style="--i:3"><circle cx="1223" cy="367" r="16"/><text class="nm" x="1249" y="363" text-anchor="start">GPT-6.3 Astra</text><text class="vl" x="1249" y="393" text-anchor="start">71.7% · $5.53</text></g><g class="pt k-closed" data-a="pop" style="--i:4"><circle cx="1582" cy="431" r="16"/><text class="nm" x="1556" y="427" text-anchor="end">Claude Fable 5.2</text><text class="vl" x="1556" y="457" text-anchor="end">66.2% · $14.56</text></g><g class="pt k-red" data-a="pop" style="--i:5"><circle cx="1553" cy="477" r="16"/><text class="nm" x="1527" y="511" text-anchor="end">Claude Opus 5.5</text><text class="vl" x="1527" y="541" text-anchor="end">62.1% · $13.48</text></g><g class="pt k-closed" data-a="pop" style="--i:6"><circle cx="633" cy="523" r="16"/><text class="nm" x="659" y="519" text-anchor="start">GPT-6.2 Sol</text><text class="vl" x="659" y="549" text-anchor="start">58.1% · $1.13</text></g><g class="pt k-open" data-a="pop" style="--i:7"><circle cx="1093" cy="622" r="16"/><text class="nm" x="1119" y="618" text-anchor="start">Qwen 4 Max</text><text class="vl" x="1119" y="648" text-anchor="start">49.5% · $3.90</text></g><g class="pt k-closed" data-a="pop" style="--i:8"><circle cx="1068" cy="673" r="16"/><text class="nm" x="1094" y="707" text-anchor="start">MiniMax-M4</text><text class="vl" x="1094" y="737" text-anchor="start">45.0% · $3.65</text></g><g class="pt k-win" data-a="pop" style="--i:9"><circle cx="444" cy="673" r="16"/><text class="nm" x="470" y="669" text-anchor="start">DeepSeek V4.1 Flash</text><text class="vl" x="470" y="699" text-anchor="start">45.0% · $0.68</text></g></svg>
+<p class="ab ksrc" data-a="fade" style="--i:12">Vals.ai Terminal-Bench 4.1, 17 Dec 2026, mini-SWE-agent harness. Green: open weights. Violet: Qwen 4 Max, closed weights.</p>
+<aside class="notes">
+Up is better, left is cheaper. The top right is where the bills come from. DeepSeek V4.1 Flash sits far left: 45% for 68 cents a test, against Opus 5.5 at 62% for $13.48, twenty times the cost. Qwen 4 Max is Alibaba's closed model.
+</aside>
+</section>
+
+<section class="slide kit kstate" id="stmt-fraction" data-act="1" data-title="Best value">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab kst" style="left:128px;top:0;width:1664px;height:1080px"><p class="statement" data-split="words" style="font-size:150px">Not the top score.<br>The best <span class="mark" data-a="hl" style="--hd:1.2s">value</span>.</p><p class="lede kst-sub fragment bx" data-f="1">DeepSeek V4.1 Flash: 45.0% at $0.68 a test. Claude Opus 5.5: 62.1% at $13.48.</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Vals.ai Terminal-Bench 4.1, updated 17 Dec 2026, mini-SWE-agent harness</p>
+<aside class="notes">
+The honest catch: the cheap model scores lower on raw benchmarks. Twenty times cheaper per test, and the next act shows the harness closing the gap.
+</aside>
+</section>
+
+<section class="slide kit" id="meme-uno" data-act="1" data-title="UNO">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>02 Cheap</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<figure class="print kmeme" style="--r:-1.2deg;--p:0;--d:0ms;left:596px;top:167px;width:727px"><div class="mwrap" style="height:690px"><img src="img/memes/templates/uno-draw-25.png" width="962" height="950" alt=""><span class="mcap m-ink" style="left:10%;top:24%;width:32%;height:26%;font-size:4.2cqw;rotate:-8deg">Try an open model for one week</span><span class="mcap m-imp" style="left:52%;top:2%;width:46%;height:14%;font-size:5.2cqw;rotate:0deg">Devs paying $13 a test</span></div><figcaption>draws 25 every sprint</figcaption></figure>
+<aside class="notes">
+Meme beat.
+</aside>
+</section>
+
+<section class="slide kit ksect" id="act2" data-act="2" data-title="Same task. Different bill.">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<p class="ab kbignum" data-a="spring" style="left:128px;top:166px;font-size:380px;letter-spacing:-12px">03</p>
+<div class="ab sect-text" style="left:128px;bottom:212px;width:1500px">
+  <h2 data-split="words" style="--i:2;font-size:132px">Same task. Different bill.</h2>
+  <p class="mono" data-a="rise" style="--i:5;font-size:34px;color:var(--blue)">// open model + better harness = finished task</p>
+</div>
+<aside class="notes">
+CHAPTER 3, the harness. The pitch: open models like Qwen are already good enough; what breaks is the plumbing around them. A real build first, then what a harness is, how open models break tool calls and how repair fixes it, design, long sessions, taste, the proof, and one demo.
+</aside>
+</section>
+
+<section class="slide kit" id="akita" data-act="2" data-title="One Rails 8 app">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">One Rails 8 app, same rubric</h2><p class="lede ksub" data-a="fade" style="--i:4">points out of 100, and what the whole build cost</p></div>
+<div class="ab kvs k-win" data-a="left" style="--i:2;left:128px;top:380px;width:760px"><p class="kvb">90</p><p class="kvl">DeepSeek V4 Flash, open weights<br>$0.82 · 88 min</p></div>
+<p class="ab kvmid" data-a="pop" style="--i:4">vs</p>
+<div class="ab kvs k-closed" data-a="right" style="--i:5;left:1032px;top:380px;width:760px"><p class="kvb">95</p><p class="kvl">Claude Opus 5<br>$38.91 · 78 min</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Akita on Rails, "LLM benchmarks: the latest DeepSeek V4", 22 Aug 2026</p>
+<aside class="notes">
+Same app, same rubric (the two runs used different harnesses, so say so if asked). Five points less, about 47 times cheaper. That five point gap is what the rest of this act closes: the harness, not a bigger model.
+</aside>
+</section>
+
+<section class="slide kit kstate" id="stmt-engine" data-act="2" data-title="Engine and car">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab kst" style="left:128px;top:0;width:1664px;height:1080px"><p class="statement" data-split="words" style="font-size:120px">The model is the engine. The <span class="mark" data-a="hl" style="--hd:1.4s">harness</span> is the car.</p><p class="lede kst-sub fragment bx" data-f="1">Loop, tools, repair, design, context, taste.</p></div>
+<aside class="notes">
+Define harness: everything around the model that turns tokens into a finished task.
+</aside>
+</section>
+
+<section class="slide kit" id="harness-ring" data-act="2" data-title="The harness">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">What a harness is</h2></div>
+
+<svg class="ab hr-ring" width="900" height="440" viewBox="0 0 900 440" style="left:510px;top:370px" aria-hidden="true">
+  <path class="hr-orbit" d="M890.0 220.0 L890.0 221.8 L889.9 223.7 L889.8 225.5 L889.7 227.3 L889.6 229.2 L889.4 231.0 L889.2 232.8 L888.9 234.6 L888.6 236.5 L888.3 238.3 L888.0 240.1 L887.6 242.0 L887.2 243.8 L886.7 245.6 L886.2 247.4 L885.7 249.2" fill="none" stroke="#615ced" stroke-width="3" stroke-dasharray="10 14"/><path class="hr-orbit" d="M679.9 399.1 L676.6 400.0 L673.3 400.9 L670.0 401.9 L666.7 402.8 L663.3 403.7 L659.9 404.6 L656.6 405.4 L653.2 406.3 L649.8 407.1 L646.3 407.9 L642.9 408.7 L639.4 409.5 L636.0 410.3 L632.5 411.1 L629.0 411.8 L625.4 412.6 L621.9 413.3 L618.4 414.0 L614.8 414.7" fill="none" stroke="#615ced" stroke-width="3" stroke-dasharray="10 14"/><path class="hr-orbit" d="M285.2 414.7 L281.6 414.0 L278.1 413.3 L274.6 412.6 L271.0 411.8 L267.5 411.1 L264.0 410.3 L260.6 409.5 L257.1 408.7 L253.7 407.9 L250.2 407.1 L246.8 406.3 L243.4 405.4 L240.1 404.6 L236.7 403.7 L233.3 402.8 L230.0 401.9 L226.7 400.9 L223.4 400.0 L220.1 399.1" fill="none" stroke="#615ced" stroke-width="3" stroke-dasharray="10 14"/><path class="hr-orbit" d="M14.3 249.2 L13.8 247.4 L13.3 245.6 L12.8 243.8 L12.4 242.0 L12.0 240.1 L11.7 238.3 L11.4 236.5 L11.1 234.6 L10.8 232.8 L10.6 231.0 L10.4 229.2 L10.3 227.3 L10.2 225.5 L10.1 223.7 L10.0 221.8 L10.0 220.0 L10.0 218.2 L10.1 216.3 L10.2 214.5 L10.3 212.7 L10.4 210.8 L10.6 209.0 L10.8 207.2 L11.1 205.4 L11.4 203.5 L11.7 201.7 L12.0 199.9 L12.4 198.0 L12.8 196.2 L13.3 194.4 L13.8 192.6 L14.3 190.8" fill="none" stroke="#615ced" stroke-width="3" stroke-dasharray="10 14"/><path class="hr-orbit" d="M220.1 40.9 L223.4 40.0 L226.7 39.1 L230.0 38.1 L233.3 37.2 L236.7 36.3 L240.1 35.4 L243.4 34.6 L246.8 33.7 L250.2 32.9 L253.7 32.1 L257.1 31.3 L260.6 30.5 L264.0 29.7 L267.5 28.9 L271.0 28.2 L274.6 27.4 L278.1 26.7 L281.6 26.0 L285.2 25.3" fill="none" stroke="#615ced" stroke-width="3" stroke-dasharray="10 14"/><path class="hr-orbit" d="M614.8 25.3 L618.4 26.0 L621.9 26.7 L625.4 27.4 L629.0 28.2 L632.5 28.9 L636.0 29.7 L639.4 30.5 L642.9 31.3 L646.3 32.1 L649.8 32.9 L653.2 33.7 L656.6 34.6 L659.9 35.4 L663.3 36.3 L666.7 37.2 L670.0 38.1 L673.3 39.1 L676.6 40.0 L679.9 40.9" fill="none" stroke="#615ced" stroke-width="3" stroke-dasharray="10 14"/><path class="hr-orbit" d="M885.7 190.8 L886.2 192.6 L886.7 194.4 L887.2 196.2 L887.6 198.0 L888.0 199.9 L888.3 201.7 L888.6 203.5 L888.9 205.4 L889.2 207.2 L889.4 209.0 L889.6 210.8 L889.7 212.7 L889.8 214.5 L889.9 216.3 L890.0 218.2 L890.0 220.0" fill="none" stroke="#615ced" stroke-width="3" stroke-dasharray="10 14"/>
+</svg>
+<div class="ab hr-core" data-a="zoom" style="--i:1;left:810px;top:530px"><b>model</b><span>open weights</span></div>
+<div class="ab hr-node" data-a="pop" style="--i:3;left:810px;top:320px"><b>loop</b><span>plan, act, check</span></div>
+<div class="ab hr-node" data-a="pop" style="--i:4;left:1191px;top:425px"><b>tools</b><span>read, edit, run</span></div>
+<div class="ab hr-node" data-a="pop" style="--i:5;left:1191px;top:635px"><b>repair</b><span>fix bad tool calls</span></div>
+<div class="ab hr-node" data-a="pop" style="--i:6;left:810px;top:740px"><b>context</b><span>keep it lean</span></div>
+<div class="ab hr-node" data-a="pop" style="--i:7;left:429px;top:635px"><b>design</b><span>audit, then fix UI</span></div>
+<div class="ab hr-node" data-a="pop" style="--i:8;left:429px;top:425px"><b>taste</b><span>learns your style</span></div>
+<aside class="notes">
+Everything outside the circle is the harness: plain code around an open model. The next slides take the nodes one by one: tools, repair, design, context, taste.
+</aside>
+</section>
+
+<section class="slide kit" id="tool-call" data-act="2" data-title="What is a tool call">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">What is a tool call</h2><p class="lede ksub" data-a="fade" style="--i:4">The model only writes a request. The harness runs it.</p></div>
+<svg class="ab tc-svg" width="752" height="488" viewBox="0 0 752 488" style="left:128px;top:372px" aria-hidden="true"><defs><marker id="tc-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8d89f7"/></marker></defs><path d="M482 128 L584 356" pathLength="1" class="tc-arrow" marker-end="url(#tc-ah)" data-a="draw" style="--i:3"/><path d="M444 428 L314 428" pathLength="1" class="tc-arrow" marker-end="url(#tc-ah)" data-a="draw" style="--i:5"/><path d="M168 356 L270 128" pathLength="1" class="tc-arrow" marker-end="url(#tc-ah)" data-a="draw" style="--i:7"/></svg>
+<div class="ab tc-node tc-model" data-a="pop" style="--i:1;left:334px;top:372px;width:340px;height:120px"><b>Qwen4-35B-A3B</b><span>writes the call</span></div>
+<div class="ab tc-node tc-harn" data-a="pop" style="--i:4;left:580px;top:740px;width:300px;height:120px"><b>harness</b><span>runs it for real</span></div>
+<div class="ab tc-node tc-tool" data-a="pop" style="--i:6;left:128px;top:740px;width:300px;height:120px"><b>your machine</b><span>files, shell, tests</span></div>
+<p class="ab mono tc-lab" data-a="fade" style="--i:4;left:678px;top:584px">call</p>
+<p class="ab mono tc-lab" data-a="fade" style="--i:6;left:434px;top:731px">runs it</p>
+<p class="ab mono tc-lab" data-a="fade" style="--i:8;left:190px;top:584px">result</p>
+<div class="tc-loop" data-decor style="position:absolute;left:128px;top:372px" aria-hidden="true"><i class="tc-dot"></i></div>
+<div class="ab tc-card tc-call" data-a="right" style="--i:3;left:992px;top:372px;width:800px">
+  <p class="tc-bar"><i></i><i></i><i></i><span>model writes</span></p>
+  <pre><span class="ln" data-a="fade" style="--i:4"><span class="c-k">"name":</span> <span class="c-s">"edit_file",</span></span><span class="ln" data-a="fade" style="--i:5"><span class="c-k">"arguments": {</span> <span class="c-s"></span></span><span class="ln" data-a="fade" style="--i:6">  <span class="c-k">"path":</span> <span class="c-s">"src/app.ts",</span></span><span class="ln" data-a="fade" style="--i:7">  <span class="c-k">"old":</span> <span class="c-s">"port = 3000",</span></span><span class="ln" data-a="fade" style="--i:8">  <span class="c-k">"new":</span> <span class="c-s">"port = 8080"</span></span><span class="ln" data-a="fade" style="--i:9">}<span class="c-s"></span></span></pre>
+</div>
+<div class="ab tc-card tc-res fragment" data-f="1" style="left:992px;top:734px;width:800px">
+  <p class="tc-bar"><i></i><i></i><i></i><span>harness sends back</span></p>
+  <pre><span class="c-k">"result"</span>: <span class="c-g">"Edited src/app.ts"</span></pre>
+</div>
+<aside class="notes">
+WHAT A TOOL CALL IS (about 45 seconds). Ported from the Lights, Camera, Harness tool slides.
+
+SAY: "The model never touches your disk. It writes a small request: a tool name and some JSON arguments. Here Qwen asks to edit one file."
+Point at the loop: "The harness, plain code, runs it on your machine, and the result goes back into the model's context. Then the model decides the next step. That loop, forty times, is an agent."
+
+CLICK 1: the result card. "A name, some arguments, a result. That is the whole contract. Now watch what happens when an open model gets the contract slightly wrong."
+</aside>
+</section>
+
+<section class="slide kit" id="tool-break" data-act="2" data-title="How open models break tool calls">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">How open models break tool calls</h2><p class="lede ksub" data-a="fade" style="--i:4">Almost right is still rejected. The agent stalls.</p></div>
+<div class="ab tb-card" data-a="pop" style="--i:2;left:128px;top:368px;width:533px;height:212px"><p class="tb-tag"><b>01</b>array sent as a string</p><p class="tb-code"><span class="c-k">"paths"</span>: <span class="c-bad">"[\"a.ts\"]"</span></p><p class="tb-want">wanted <span>["a.ts"]</span></p><span class="tb-x" style="--i:7">rejected</span></div>
+<div class="ab tb-card" data-a="pop" style="--i:3;left:693px;top:368px;width:533px;height:212px"><p class="tb-tag"><b>02</b>bare string, no array</p><p class="tb-code"><span class="c-k">"paths"</span>: <span class="c-bad">"a.ts"</span></p><p class="tb-want">wanted <span>["a.ts"]</span></p><span class="tb-x" style="--i:8">rejected</span></div>
+<div class="ab tb-card" data-a="pop" style="--i:4;left:1258px;top:368px;width:533px;height:212px"><p class="tb-tag"><b>03</b>empty {} placeholder</p><p class="tb-code"><span class="c-k">"paths"</span>: <span class="c-bad">{}</span></p><p class="tb-want">wanted <span>an array</span></p><span class="tb-x" style="--i:9">rejected</span></div>
+<div class="ab tb-card" data-a="pop" style="--i:5;left:128px;top:604px;width:533px;height:212px"><p class="tb-tag"><b>04</b>optional sent as null</p><p class="tb-code"><span class="c-k">"offset"</span>: <span class="c-bad">null</span></p><p class="tb-want">wanted <span>leave it out</span></p><span class="tb-x" style="--i:10">rejected</span></div>
+<div class="ab tb-card" data-a="pop" style="--i:6;left:693px;top:604px;width:533px;height:212px"><p class="tb-tag"><b>05</b>path as a markdown link</p><p class="tb-code"><span class="c-k">"path"</span>: <span class="c-bad">"[a.md](http://a.md)"</span></p><p class="tb-want">wanted <span>"a.md"</span></p><span class="tb-x" style="--i:11">rejected</span></div>
+<div class="ab tb-card" data-a="pop" style="--i:7;left:1258px;top:604px;width:533px;height:212px"><p class="tb-tag"><b>06</b>limit without offset</p><p class="tb-code"><span class="c-k">"limit"</span>: <span class="c-bad">2000</span></p><p class="tb-want">wanted <span>offset and limit</span></p><span class="tb-x" style="--i:12">rejected</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Failure shapes seen in production across open model families: commandcode.ai engineering blog, 5 and 11 May 2026</p>
+<aside class="notes">
+HOW THEY BREAK (about 60 seconds). Six real shapes, all from production logs of open models.
+
+SAY: "None of these is the model being dumb. Each call is almost right. An array sent as a string. A bare string where a list goes. An empty object as a placeholder. A null for something optional. A file path written as a markdown link, so a naive harness creates a file literally called that. A limit with no offset."
+"A harness that does not repair them sends back a raw schema error. The model tries the same thing again. The agent stalls."
+Then: "So what does repair actually do?"
+</aside>
+</section>
+
+<section class="slide kit" id="tool-repair-how" data-act="2" data-title="What tool call repair is">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">What tool call repair is</h2><p class="lede ksub" data-a="fade" style="--i:4">Fix the shape before the call runs. Valid calls are never touched.</p></div>
+<svg class="ab rh-svg" width="1664" height="420" viewBox="0 0 1664 420" style="left:128px;top:380px" aria-hidden="true"><defs><marker id="rh-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><path d="M262 220 L322 220" pathLength="1" class="rh-arrow" marker-end="url(#rh-ah)" data-a="draw" style="--i:2"/><path d="M592 220 L652 220" pathLength="1" class="rh-arrow" marker-end="url(#rh-ah)" data-a="draw" style="--i:4"/><path d="M922 220 L982 220" pathLength="1" class="rh-arrow" marker-end="url(#rh-ah)" data-a="draw" style="--i:6"/><path d="M1252 198 C1288 198 1282 120 1312 120" pathLength="1" class="rh-arrow rh-ok" marker-end="url(#rh-ah)" data-a="draw" style="--i:8"/><path d="M1252 242 C1288 242 1282 330 1312 330" pathLength="1" class="rh-arrow rh-no" marker-end="url(#rh-ah)" data-a="draw" style="--i:9"/><path d="M460 148 L460 32 L1492 32 L1492 54" pathLength="1" class="rh-arrow rh-ok rh-by" marker-end="url(#rh-ah)" data-a="draw" style="--i:10"/><path d="M1120 292 L1120 439 L982 439" pathLength="1" class="rh-arrow rh-dash" marker-end="url(#rh-ah)" data-a="draw" style="--i:12"/></svg>
+<div class="ab rh-node rh-bad" data-a="pop" style="--i:1;left:128px;top:530px"><b>broken call</b><span><code>"paths": "a.ts"</code></span></div>
+<div class="ab rh-node " data-a="pop" style="--i:3;left:458px;top:530px"><b>validate</b><span>against the schema</span></div>
+<div class="ab rh-node " data-a="pop" style="--i:5;left:788px;top:530px"><b>read errors</b><span>one field at a time</span></div>
+<div class="ab rh-node rh-fix" data-a="pop" style="--i:7;left:1118px;top:530px"><b>try fixes</b><span>one by one, in order</span></div>
+<p class="ab mono rh-bylab" data-a="fade" style="--i:11;left:788px;top:433px">already valid: runs untouched</p>
+<div class="ab rh-out rh-a" data-a="right" style="--i:9;left:1448px;top:440px"><b>valid now: run it</b><span>repair logged</span></div>
+<div class="ab rh-out rh-b" data-a="right" style="--i:10;left:1448px;top:650px"><b>still broken</b><span>a readable retry, not a raw error dump</span></div>
+<p class="ab mono rh-fixlab" data-a="fade" style="--i:11;left:128px;top:742px">the four shape fixes</p>
+<div class="ab rh-chips" style="left:128px;top:792px;width:1250px">
+  <code data-a="pop" style="--i:12">"[…]" → […]</code><code data-a="pop" style="--i:13">"a" → ["a"]</code>
+  <code data-a="pop" style="--i:14">null → omitted</code><code data-a="pop" style="--i:15">{} → array</code>
+</div>
+<div class="rh-loop" data-decor style="position:absolute;left:128px;top:380px" aria-hidden="true"><i class="rh-dot"></i></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">commandcode.ai engineering blog, 5 May 2026: four repairs, tried in order on each validation issue</p>
+<aside class="notes">
+WHAT REPAIR IS (about 60 seconds). Walk the pipeline left to right.
+
+SAY: "Repair is boring code, on purpose. First, validate the call against the tool's schema. If it is valid, it runs untouched. Repair never rewrites a good call."
+"If it fails, read the validator's own list of errors, one field at a time, and try a small set of shape fixes in order. A JSON string that should be an array gets parsed. A bare string gets wrapped in a list. A null for an optional field gets dropped."
+"Validate again. If it passes, run it and log the repair (only the limit and offset default sends the model a note). If it still fails, send back a message the model can actually read, not a raw schema dump."
+Order matters: parse the JSON string before wrapping a bare string, or you get a list holding a string of a list.
+Next slide: one of these, up close.
+</aside>
+</section>
+
+<section class="slide kit" id="meme-fine" data-act="2" data-title="This is fine">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<figure class="print kmeme" style="--r:-1.2deg;--p:0;--d:0ms;left:329px;top:212px;width:1261px"><div class="mwrap" style="height:600px"><img src="img/memes/templates/this-is-fine.png" width="962" height="468" alt=""><span class="mcap m-imp" style="left:2%;top:2%;width:48%;height:30%;font-size:4.4cqw;rotate:0deg">Agent loop after the 40th malformed tool call</span></div><figcaption>open model, no harness</figcaption></figure>
+<aside class="notes">
+Meme beat after the repair slide.
+</aside>
+</section>
+
+<section class="slide kit" id="no-design" data-act="2" data-title="Open models can't design">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Open models can’t design</h2><p class="lede ksub" data-a="fade" style="--i:4">Ask for a landing page, get the same template.</p></div>
+<p class="ab mono nd-lab" data-a="fade" style="--i:1;left:128px;top:366px">what you get by default</p>
+<div class="ab nd-frame nd-def" data-a="rise" style="--i:2;left:128px;top:410px;width:800px;height:370px"><div class="nd-glow"></div><div class="nd-nav"><i class="nd-logo"></i><i class="nd-bar" style="width:70px"></i><i class="nd-bar" style="width:70px"></i><i class="nd-bar" style="width:70px"></i><i class="nd-gbtn nd-sm"></i></div><p class="nd-gtext">Build the future</p><i class="nd-bar nd-c" style="top:150px;width:380px"></i><i class="nd-bar nd-c" style="top:174px;width:300px"></i><i class="nd-gbtn nd-cta"></i><div class="nd-card" style="left:36px"><i class="nd-ico"></i><i class="nd-bar" style="width:130px;top:58px"></i><i class="nd-bar nd-dim" style="width:170px;top:80px"></i><i class="nd-bar nd-dim" style="width:140px;top:96px"></i></div><div class="nd-card" style="left:284px"><i class="nd-ico"></i><i class="nd-bar" style="width:130px;top:58px"></i><i class="nd-bar nd-dim" style="width:170px;top:80px"></i><i class="nd-bar nd-dim" style="width:140px;top:96px"></i></div><div class="nd-card" style="left:532px"><i class="nd-ico"></i><i class="nd-bar" style="width:130px;top:58px"></i><i class="nd-bar nd-dim" style="width:170px;top:80px"></i><i class="nd-bar nd-dim" style="width:140px;top:96px"></i></div><i class="nd-m nd-bad" style="--i:6;left:596px;top:70px">1</i><i class="nd-m nd-bad" style="--i:7;left:700px;top:160px">2</i><i class="nd-m nd-bad" style="--i:8;left:92px;top:220px">3</i><i class="nd-m nd-bad" style="--i:9;left:754px;top:260px">4</i></div>
+<div class="ab nd-chips" data-a="fade" style="--i:10;left:128px;top:800px;width:800px"><span class="nd-chip nd-cbad"><b>1</b>gradient text</span><span class="nd-chip nd-cbad"><b>2</b>glow on black</span><span class="nd-chip nd-cbad"><b>3</b>icon boxes</span><span class="nd-chip nd-cbad"><b>4</b>same card ×3</span></div>
+<div class="ab nd-right fragment" data-f="1" style="left:992px;top:366px;width:800px;height:490px">
+  <p class="mono nd-lab">what a designer ships</p>
+  <div class="nd-frame nd-con" style="top:44px;width:800px;height:370px"><div class="nd-nav"><b class="nd-word">Ledger</b><i class="nd-bar nd-ink" style="width:64px;margin-left:auto"></i><i class="nd-bar nd-ink" style="width:64px"></i><i class="nd-btn nd-sm"></i></div><p class="nd-h">Invoices,<br>paid in a day.</p><i class="nd-bar nd-ink nd-l" style="top:218px;width:250px"></i><i class="nd-bar nd-ink nd-l" style="top:242px;width:200px"></i><i class="nd-btn nd-go"></i><div class="nd-tab"><p><span>INV-204</span><span>₹18,400</span><span class="nd-paid">paid</span></p><p><span>INV-205</span><span>₹6,250</span><span class="nd-paid">paid</span></p><p><span>INV-206</span><span>₹41,000</span><span class="nd-due">due</span></p></div><i class="nd-m nd-ok" style="--i:3;left:236px;top:112px">1</i><i class="nd-m nd-ok" style="--i:4;left:384px;top:160px">2</i><i class="nd-m nd-ok" style="--i:5;left:200px;top:283px">3</i></div>
+  <div class="nd-chips" style="top:434px;width:800px"><span class="nd-chip nd-cok"><b>1</b>one clear message</span><span class="nd-chip nd-cok"><b>2</b>the product itself</span><span class="nd-chip nd-cok"><b>3</b>one accent</span></div>
+</div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Observation, not a benchmark. Tells as listed in the /design launch post, commandcode.ai/blog, 21 May 2026</p>
+<aside class="notes">
+OPEN MODELS CAN'T DESIGN (about 45 seconds). An observation, not a statistic.
+
+SAY: "Ask any model for a landing page. You get this: gradient headline, glow on black, a little icon box on top of every card, the same card three times. It works. It is also the same page everyone else got."
+CLICK 1: "A designer starts from the product. One message, the real thing on screen, one accent. Open models are great at code. Taste is the part they do not bring."
+"So we gave the harness some."
+</aside>
+</section>
+
+<section class="slide kit" id="design-cmd" data-act="2" data-title="So we built /design">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">So we built <span class="mark" data-a="hl" style="--hd:.8s">/design</span></h2><p class="lede ksub" data-a="fade" style="--i:4">Audit first. Then fix. Then check the render.</p></div>
+<svg class="ab dc-svg" width="1664" height="488" viewBox="0 0 1664 488" style="left:128px;top:372px" aria-hidden="true"><defs><marker id="dc-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8d89f7"/></marker></defs><path d="M446 100 L544 100" pathLength="1" class="dc-arrow" marker-end="url(#dc-ah)" data-a="draw" style="--i:2"/><path d="M1078 100 L1176 100" pathLength="1" class="dc-arrow" marker-end="url(#dc-ah)" data-a="draw" style="--i:4"/><path d="M1424 204 L1424 240" pathLength="1" class="dc-arrow" marker-end="url(#dc-ah)" data-a="draw" style="--i:6"/><path d="M1178 348 L1080 348" pathLength="1" class="dc-arrow" marker-end="url(#dc-ah)" data-a="draw" style="--i:8"/><path d="M546 348 L448 348" pathLength="1" class="dc-arrow" marker-end="url(#dc-ah)" data-a="draw" style="--i:10"/></svg>
+<div class="ab dc-box dc-cmdbox" data-a="pop" style="--i:1;left:128px;top:372px;width:440px;height:200px"><p class="dc-cmd">$ /design<i class="cur"></i></p><p class="dc-sub">no report yet? it audits first</p></div>
+<div class="ab dc-box dc-audit" data-a="pop" style="--i:3;left:680px;top:372px;width:520px;height:200px"><b class="dc-t">1 · audit</b><p class="dc-row"><code>checkup</code><span>six vitals</span><em>/60</em></p><p class="dc-row"><code>smell</code><span>AI tells</span><em>/10</em></p><p class="dc-row"><code>review</code><span>five lenses</span><em>/50</em></p></div>
+<div class="ab dc-box " data-a="pop" style="--i:5;left:1312px;top:372px;width:480px;height:200px"><b class="dc-t">2 · reports</b><p class="dc-doc"><i></i><span><code>.md</code> source of truth</span></p><p class="dc-doc"><i></i><span><code>.html</code> to open in a browser</span></p></div>
+<div class="ab dc-box dc-treat" data-a="pop" style="--i:7;left:1312px;top:620px;width:480px;height:200px"><b class="dc-t">3 · treat</b><p class="dc-sub">reads the reports, then fixes</p><p class="dc-chips"><code>deslop</code><code>relayout</code><code>recolor</code></p></div>
+<div class="ab dc-box " data-a="pop" style="--i:9;left:680px;top:620px;width:520px;height:200px"><b class="dc-t">4 · edit your code</b><p class="dc-chips dc-files"><code>Hero.tsx</code><code>tokens.css</code></p><p class="dc-sub">your real files, not a mockup</p></div>
+<div class="ab dc-box dc-check" data-a="pop" style="--i:11;left:128px;top:620px;width:440px;height:200px"><b class="dc-t">5 · check the render</b><p class="dc-out dc-yes"><i>✓</i>visible: fixed</p><p class="dc-out dc-no"><i>·</i>not visible: inspected only</p></div>
+<div class="dc-loop" data-decor style="position:absolute;left:128px;top:372px" aria-hidden="true"><i class="dc-dot"></i></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">commandcode.ai/docs/design, read 19 Dec 2026: audit modes only report, treatment modes read the reports first</p>
+<aside class="notes">
+SO WE BUILT /design (about 60 seconds). Walk the snake with the dot.
+
+SAY: "Telling a model to have taste does not work. So we turned design into a procedure the harness runs."
+"Type /design. If there is no report yet, it audits first. Three audits: a checkup scored out of 60, a smell test for the AI tells you just saw, scored out of 10, and a design review out of 50."
+"They only write reports, markdown plus an HTML page you can open. Then the treatment modes read those reports before touching anything: deslop, relayout, recolor, typeset, and more. They edit your actual code, not a mockup."
+"Last rule, my favourite: a mode may only say it fixed something if you can see it in the rendered page. Otherwise it has to say inspected."
+Twenty modes in total; do not list them all.
+</aside>
+</section>
+
+<section class="slide kit" id="ctx-compact" data-act="2" data-title="Long sessions drown the model">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Long sessions drown the model</h2><p class="lede ksub" data-a="fade" style="--i:4">Old tool output piles up. The new work lands where attention fades.</p></div>
+<p class="ab mono cx-lab" data-a="fade" style="--i:1;left:128px;top:378px">without compaction</p>
+<p class="ab mono cx-warn" data-a="fade" style="--i:10;right:128px;top:378px">last ~10%: attention degrades</p>
+<div class="ab cx-bar" style="left:128px;top:422px;width:1664px"><span class="cx-s cx-sys" data-a="grow" style="--i:2;flex:6"><b>sys</b></span><span class="cx-s cx-tool" data-a="grow" style="--i:3.0;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:3.35;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:3.7;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:4.05;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:4.4;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:4.75;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:5.1;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:5.449999999999999;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:5.8;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:6.15;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:6.5;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:6.85;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:7.199999999999999;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:7.55;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:7.8999999999999995;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:8.25;flex:5.5"></span><span class="cx-s cx-now" data-a="grow" style="--i:9;flex:6"><b>now</b></span><i class="cx-zone" data-a="fade" style="--i:10"></i></div>
+<p class="ab mono cx-lab cx-ok" data-a="fade" style="--i:11;left:128px;top:562px">compact early</p>
+<div class="ab cx-bar" style="left:128px;top:606px;width:1664px"><span class="cx-s cx-sys" data-a="grow" style="--i:12;flex:6"><b>sys</b></span><span class="cx-s cx-gone" data-a="grow" style="--i:13;flex:3"><b>✂</b></span><span class="cx-s cx-tool" data-a="grow" style="--i:14.0;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:14.4;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:14.8;flex:5.5"></span><span class="cx-s cx-tool" data-a="grow" style="--i:15.2;flex:5.5"></span><span class="cx-s cx-now" data-a="grow" style="--i:16;flex:6"><b>now</b></span><span class="cx-free" style="flex:63.5"></span></div>
+<div class="ab cx-mark" data-a="drop" style="--i:17;left:958px;top:590px"></div>
+<p class="ab mono cx-note" data-a="fade" style="--i:18;left:660px;top:706px;width:600px">compact at 50% of effective context</p>
+<p class="ab mono cx-note cx-gn" data-a="fade" style="--i:18;left:128px;top:706px">✂ oldest tool results dropped</p>
+<p class="ab lede cx-line" data-a="rise" style="--i:19;left:128px;top:778px;width:1664px">Old tool output is dead weight. The model already used it.</p>
+<p class="ab ksrc" data-a="fade" style="--i:12">commandcode.ai engineering blog, 11 May 2026: compact at 50% of effective context, not of the advertised maximum</p>
+<aside class="notes">
+LONG SESSIONS (about 45 seconds). Problem first, fix second.
+
+SAY: "An agent re-reads its whole context every turn, and most of it is old tool output: files it already read, test runs it already understood."
+"Let it pile up and two things happen: you pay to re-read junk, and the newest, most important step lands at the very end of the window, where any model's attention gets weakest."
+CLICK-FREE: the second bar. "So compact early. At half of the context the model can really use, not half of what the spec sheet says, drop the oldest tool results. The model already pulled what it needed out of them."
+</aside>
+</section>
+
+<section class="slide kit" id="taste-learn" data-act="2" data-title="It forgets how you code">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">It forgets how you code</h2><p class="lede ksub" data-a="fade" style="--i:4">Every session starts from zero. So you correct it again.</p></div>
+<p class="ab mono tl-lab" data-a="fade" style="--i:1;left:128px;top:362px">the problem</p>
+<div class="ab tl-sess" data-a="left" style="--i:2;left:128px;top:404px"><span class="tl-n">session 1</span><p class="tl-say">use pnpm, not npm</p></div>
+<div class="ab tl-sess" data-a="left" style="--i:4;left:128px;top:524px"><span class="tl-n">session 2</span><p class="tl-say">use pnpm, not npm</p><em>again</em></div>
+<div class="ab tl-sess" data-a="left" style="--i:6;left:128px;top:644px"><span class="tl-n">session 3</span><p class="tl-say">use pnpm, not npm</p><em>again</em></div>
+<p class="ab mono tl-lab tl-labok" data-a="fade" style="--i:8;left:940px;top:362px">the fix: learn it once</p>
+<div class="ab tl-sig" style="left:940px;top:404px">
+  <span data-a="pop" style="--i:8"><b class="tl-g">✓</b>accept</span><span data-a="pop" style="--i:9"><b class="tl-r">✕</b>reject</span><span data-a="pop" style="--i:10"><b class="tl-v">✎</b>edit</span>
+</div>
+<svg class="ab tl-svg" width="40" height="44" viewBox="0 0 40 44" style="left:1346px;top:470px" aria-hidden="true"><path d="M20 2 L20 34" pathLength="1" class="tl-arrow" data-a="draw" style="--i:10"/><path d="M8 26 L20 40 L32 26" class="tl-arrow"/></svg>
+<div class="ab tl-file" data-a="rise" style="--i:10;left:940px;top:524px;width:852px"><p class="tl-fh"><i></i>taste.md<span>plain markdown, in your project</span></p><div class="tl-row" data-a="fade" style="--i:11"><code>cli</code><span>use pnpm, not npm</span><i class="tl-conf"><i data-a="grow" style="--i:12;width:92%"></i></i><em class="tl-enforced">enforced</em></div><div class="tl-row" data-a="fade" style="--i:12"><code>typescript</code><span>type over interface</span><i class="tl-conf"><i data-a="grow" style="--i:13;width:64%"></i></i><em class="tl-enforced">enforced</em></div><div class="tl-row" data-a="fade" style="--i:13"><code>architecture</code><span>one component per file</span><i class="tl-conf"><i data-a="grow" style="--i:14;width:30%"></i></i><em class="tl-hint">hint</em></div></div>
+<p class="ab mono tl-back" data-a="fade" style="--i:15;left:940px;top:806px">↻ read back into every later turn</p>
+<p class="ab ksrc" data-a="fade" style="--i:12">commandcode.ai/docs/taste, read 19 Dec 2026 (the three learnings are examples)</p>
+<aside class="notes">
+IT FORGETS (about 45 seconds). Problem left, fix right. The three learnings are examples; the mechanism is from the docs.
+
+SAY: "Every new session, the model has never met you. You tell it pnpm, not npm. Tomorrow you tell it again. And again."
+"The fix is to treat every accept, every reject and every edit you make as a signal. Turn the repeated ones into short learnings, each with a confidence score, in a plain markdown file in your repo that you can read and change."
+"High confidence gets enforced. Low confidence stays a hint. And it is read back into every turn, so you say it once."
+</aside>
+</section>
+
+<section class="slide kit kbarsl" id="composio" data-act="2" data-title="Harness bench">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Same model, different harnesses</h2><p class="lede ksub" data-a="fade" style="--i:4">Composio bench, 30 stateful tool-use tasks, all on DeepSeek V4 Pro</p></div>
+<div class="ab krow" style="left:128px;top:400px;height:78px;--i:2"><span class="kl" data-a="fade" style="--i:2">Command Code</span><span class="kb k-win" data-a="grow" style="--i:2;width:877px"></span><span class="kv" data-a="pop" style="--i:4">60.0%</span><span class="kn">18/30</span></div>
+<div class="ab krow" style="left:128px;top:492px;height:78px;--i:3"><span class="kl" data-a="fade" style="--i:3">Hermes, Pi, Cline</span><span class="kb k-open" data-a="grow" style="--i:3;width:829px"></span><span class="kv" data-a="pop" style="--i:5">56.7%</span><span class="kn">17/30</span></div>
+<div class="ab krow" style="left:128px;top:584px;height:78px;--i:4"><span class="kl" data-a="fade" style="--i:4">Codex</span><span class="kb k-closed" data-a="grow" style="--i:4;width:779px"></span><span class="kv" data-a="pop" style="--i:6">53.3%</span><span class="kn">16/30</span></div>
+<div class="ab krow" style="left:128px;top:676px;height:78px;--i:5"><span class="kl" data-a="fade" style="--i:5">DeepSeek’s own harness</span><span class="kb k-closed" data-a="grow" style="--i:5;width:779px"></span><span class="kv" data-a="pop" style="--i:7">53.3%</span><span class="kn">16/30</span></div>
+<div class="ab krow" style="left:128px;top:768px;height:78px;--i:6"><span class="kl" data-a="fade" style="--i:6">Claude Code</span><span class="kb k-closed" data-a="grow" style="--i:6;width:731px"></span><span class="kv" data-a="pop" style="--i:8">50.0%</span><span class="kn">15/30</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">composio.dev/bench/compare/harnesses, latest run 15 Oct 2026. On GPT-6 Astra, Command Code ties 2nd (75.9%), behind Cline.</p>
+<aside class="notes">
+Be precise: best on DeepSeek V4 Pro, two tasks ahead of DeepSeek's own harness. On GPT-6 Astra it ties second at 75.9%, behind Cline; say so if asked.
+</aside>
+</section>
+
+<section class="slide kit" id="meme-always" data-act="2" data-title="Always has been">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<figure class="print kmeme" style="--r:-1.2deg;--p:0;--d:0ms;left:411px;top:212px;width:1097px"><div class="mwrap" style="height:600px"><img src="img/memes/templates/always-has-been.png" width="962" height="540" alt=""><span class="mcap m-imp" style="left:8%;top:4%;width:56%;height:16%;font-size:4.6cqw;rotate:0deg">Wait, it was the harness all along?</span><span class="mcap m-imp" style="left:56%;top:78%;width:42%;height:18%;font-size:4.6cqw;rotate:0deg">Always has been</span></div><figcaption></figcaption></figure>
+<aside class="notes">
+Meme beat.
+</aside>
+</section>
+
+<section class="slide kit kdemo" id="demo-1" data-act="2" data-title="Demo 1">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>03 Harness</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-green" aria-hidden="true"></div>
+<p class="ab kdemo-n" data-a="stamp" style="--i:0">DEMO 1</p>
+<p class="ab kdemo-t" data-a="mask" style="--i:1">TERMINAL DEMO<i class="cur"></i></p>
+<div class="ab kdemo-l" style="left:128px;top:389px;width:720px"><h3 data-a="rise" style="--i:2">Command Code fixes a failing test on DeepSeek V4.1 Flash, thinking high</h3><p class="mono kdsetup" data-a="fade" style="--i:3">$ cmd -m deepseek/deepseek-v4.1-flash --effort high</p><ul><li data-a="left" style="--i:4">Run the tests first: they fail</li><li data-a="left" style="--i:5">Paste the prompt, point at each tool call</li><li data-a="left" style="--i:6">Tests go green on screen</li><li data-a="left" style="--i:7">End on usage: about 27 paise for the whole fix</li></ul></div>
+<div class="ab kdemo-r" style="left:900px;top:396px;width:892px"><div class="kprompt" data-a="rise" style="--i:6"><b>prompt</b><p>The tests are failing. Run them, find the bug in the source code (not in the tests), fix it, and run the tests again to show they pass.</p></div><div class="kprompt" data-a="rise" style="--i:7"><b>backup: build from scratch</b><p>Write a script that finds duplicate files in a folder and prints them in groups, with a test.</p></div><div class="kprompt" data-a="rise" style="--i:8"><b>crowd pleaser</b><p>Create a beautiful and fully functional Minesweeper clone in HTML/JS/CSS (all in one file).</p></div></div>
+<aside class="notes">
+DEMO 1, about 3 minutes, on the cart coupon repo. Tested on Vipul's Mac on 18 Dec with Command Code 1.98.0: 3 of 3 runs passed in 22 to 34 seconds, 93.7K input (79.1K cached), 774 output, 5 tool calls, about $0.0029 or 27 paise at list price. One transient API connection error seen in testing, so keep the recorded take open in a tab. Saturday is off-peak for DeepSeek.
+</aside>
+</section>
+
+<section class="slide kit ksect" id="act3" data-act="2" data-title="Meet Qwen.">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<p class="ab kbignum" data-a="zoom" style="left:128px;top:166px;font-size:380px;letter-spacing:-12px">04</p>
+<div class="ab sect-text" style="left:128px;bottom:212px;width:1500px">
+  <h2 data-a="blur" style="--i:2;font-size:132px">Meet Qwen.</h2>
+  <p class="mono" data-a="fade" style="--i:5;font-size:34px;color:var(--blue)">// one family, from a phone to a datacentre</p>
+</div>
+<div class="ab q-art" data-a="zoom" style="--i:1;left:1170px;top:170px;width:560px;height:560px"><svg class="q-big" viewBox="0 0 100 100" width="560" height="560" aria-hidden="true"><defs><radialGradient id="qwg-act3" cx="51.1" cy="50.5" r="52" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8a83f5"/><stop offset="1" stop-color="#5546d6"/></radialGradient></defs><g class="q-plate"><path fill="url(#qwg-act3)" d="M85.29,14.64 59.18,14.35 50.91,2.00 23.89,50.16 16.29,38.84 3.02,38.87 15.82,61.63 9.26,74.96 64.48,74.27 58.47,86.52 65.13,98.00 78.44,75.54 93.27,74.55 65.07,27.07 78.67,26.15Z"/>
+</g><path fill="#ffffff" fill-rule="evenodd" d="M37.82,5.27 25.15,26.66 11.03,27.60 37.89,72.82 24.93,73.70 18.63,84.66 43.50,84.94 51.37,96.70 77.10,50.83 84.34,61.61 96.98,61.58 84.79,39.91 91.04,27.21 38.45,27.86 44.17,16.20Z M50.64,69.16 35.24,40.74 67.55,41.61Z"/>
+</svg></div>
+<img class="ab q-capy" data-overlay data-a="pop" style="--i:6;left:1500px;top:560px" src="img/qwen/capybara-coder.png" width="260" height="260" alt="The Qwen capybara mascot coding at a laptop">
+<aside class="notes">
+CHAPTER 04, Qwen. Slow, cinematic motion. The mark on the right is Qwen's logo, the capybara is Qwen's mascot (here in its coder headband).
+Line: "Most of you have used a Qwen model without knowing it. Let me introduce the family."
+</aside>
+</section>
+
+<section class="slide kit" id="q-what" data-act="2" data-title="What is Qwen">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">What is Qwen?</h2><p class="lede ksub" data-a="fade" style="--i:4">Alibaba Cloud’s model family, made by the Qwen team</p></div>
+<div class="ab qs-capy" data-a="zoom" style="--i:2;left:128px;top:388px"><img src="img/qwen/capybara-coder.png" width="460" height="460" alt="The Qwen capybara mascot, coding"><img class="qs-mark" src="img/qwen/qwen-mark.svg" width="110" height="110" alt=""></div>
+<div class="ab qs-tile" data-a="rise" style="--i:3;left:720px;top:360px;width:516px"><p class="qs-big">2023</p><p class="qs-lab">first release</p></div>
+<div class="ab qs-tile" data-a="rise" style="--i:4;left:1276px;top:360px;width:516px"><p class="qs-big">Apache&nbsp;2.0</p><p class="qs-lab">on most open weights</p></div>
+<div class="ab qs-tile" data-a="rise" style="--i:5;left:720px;top:624px;width:516px"><p class="qs-big">119</p><p class="qs-lab">languages in Qwen3</p></div>
+<div class="ab qs-tile" data-a="rise" style="--i:6;left:1276px;top:624px;width:516px"><p class="qs-big">150K+</p><p class="qs-lab">derivatives on Hugging Face</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">en.wikipedia.org/wiki/Qwen (releases, licences, 119 languages) · Hugging Face State of Open Models via The Next Web, Aug 2026 (151K derivatives), read 19 Dec 2026</p>
+<aside class="notes">
+Qwen is Alibaba Cloud's family of language and multimodal models, made by the Qwen team. First beta in April 2023, public in September 2023.
+Most open models ship under Apache 2.0 on Hugging Face and ModelScope. Qwen3 was trained on 119 languages and dialects. Hugging Face lists over 200,000 variations built on Qwen.
+The capybara is the mascot: you will see it again.
+</aside>
+</section>
+
+<section class="slide kit" id="q-timeline" data-act="2" data-title="Qwen timeline">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">A new generation every few months</h2></div>
+<div class="ab qt-axis" data-a="grow" style="--i:2;left:128px;top:538px;width:1664px"></div>
+<div class="ab qt-gen" data-a="rise" style="--i:3;left:128px;top:384px;width:225px"><p class="qt-when">Sep 2023</p><i></i><h3>Qwen</h3><p class="qt-what">1.8B to 72B</p></div>
+<div class="ab qt-gen" data-a="rise" style="--i:4;left:365px;top:384px;width:225px"><p class="qt-when">Jun 2024</p><i></i><h3>Qwen2</h3><p class="qt-what">Apache 2.0 arrives</p></div>
+<div class="ab qt-gen" data-a="rise" style="--i:5;left:602px;top:384px;width:225px"><p class="qt-when">Sep 2024</p><i></i><h3>Qwen2.5</h3><p class="qt-what">0.5B to 72B</p></div>
+<div class="ab qt-gen" data-a="rise" style="--i:6;left:839px;top:384px;width:225px"><p class="qt-when">Apr 2025</p><i></i><h3>Qwen3</h3><p class="qt-what">0.6B to 235B</p></div>
+<div class="ab qt-gen" data-a="rise" style="--i:7;left:1076px;top:384px;width:225px"><p class="qt-when">Feb 2026</p><i></i><h3>Qwen3.5</h3><p class="qt-what">397B-A17B open</p></div>
+<div class="ab qt-gen" data-a="rise" style="--i:8;left:1313px;top:384px;width:225px"><p class="qt-when">Aug 2026</p><i></i><h3>Qwen3.8</h3><p class="qt-what">2.4T, open</p></div>
+<div class="ab qt-gen qt-now" data-a="rise" style="--i:9;left:1550px;top:384px;width:225px"><p class="qt-when">Nov 2026</p><img class="qt-mark" src="img/qwen/qwen-mark.svg" width="72" height="72" alt=""><h3>Qwen4</h3><p class="qt-what">Max + 35B-A3B</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">en.wikipedia.org/wiki/Qwen (release dates and sizes) · Alibaba Cloud press release, 16 Nov 2026 (Qwen4-Max) · huggingface.co/Qwen/Qwen4-35B-A3B</p>
+<aside class="notes">
+Three years, seven generations. Qwen2 was when most sizes moved to Apache 2.0. Qwen3 (April 2025) spans 0.6B to 235B.
+Qwen3.5 in February 2026, Qwen3.8 in August with 2.4T open weights, and Qwen4 now: Qwen4-Max on 16 November (closed), Qwen4-35B-A3B on 4 December (open).
+</aside>
+</section>
+
+<section class="slide kit" id="q-range" data-act="2" data-title="The Qwen range">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Every size, from 0.6B to 2.4T</h2></div>
+<svg class="ab qr-plot" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0" aria-hidden="true">
+<g class="gr" data-a="fade" style="--i:2"><line x1="497" y1="350" x2="497" y2="760"/><text class="tk" x="497" y="796" text-anchor="middle">1B</text><line x1="817" y1="350" x2="817" y2="760"/><text class="tk" x="817" y="796" text-anchor="middle">10B</text><line x1="1137" y1="350" x2="1137" y2="760"/><text class="tk" x="1137" y="796" text-anchor="middle">100B</text><line x1="1456" y1="350" x2="1456" y2="760"/><text class="tk" x="1456" y="796" text-anchor="middle">1T</text><line x1="330" y1="710" x2="1680" y2="710"/><text class="tk" x="312" y="718" text-anchor="end">1B</text><line x1="330" y1="545" x2="1680" y2="545"/><text class="tk" x="312" y="553" text-anchor="end">10B</text><line x1="330" y1="379" x2="1680" y2="379"/><text class="tk" x="312" y="387" text-anchor="end">100B</text></g>
+<path class="dense" d="M497 710 L1193 350" pathLength="1" data-a="draw" style="--i:3"/>
+<text class="dlab" x="607" y="687" transform="rotate(-27.4 607 687)">dense: every weight, every token</text>
+<text class="ax" x="1680" y="836" text-anchor="end">total parameters, log scale →</text>
+<text class="ax" x="330" y="326">↑ active per token</text>
+<g class="pt k-open" data-a="pop" style="--i:4"><circle cx="426" cy="747" r="12"/><text class="nm" x="454" y="757" text-anchor="start">Qwen3-0.6B</text></g><g class="pt k-open" data-a="pop" style="--i:5"><circle cx="955" cy="473" r="12"/><text class="nm" x="927" y="467" text-anchor="end">Qwen3.8-27B</text><text class="vl" x="927" y="497" text-anchor="end">dense</text></g><g class="pt k-new" data-a="pop" style="--i:6"><circle cx="991" cy="631" r="12"/><text class="nm" x="991" y="681" text-anchor="middle">Qwen4-35B-A3B</text><text class="vl" x="991" y="711" text-anchor="middle">3B active</text></g><g class="pt k-open" data-a="pop" style="--i:7"><circle cx="1168" cy="581" r="12"/><text class="nm" x="1196" y="609" text-anchor="start">Qwen3.8-Flash-Next</text><text class="vl" x="1196" y="639" text-anchor="start">125B, 6B active</text></g><g class="pt k-open" data-a="pop" style="--i:8"><circle cx="1328" cy="507" r="12"/><text class="nm" x="1300" y="501" text-anchor="end">Qwen3.5-397B-A17B</text><text class="vl" x="1300" y="531" text-anchor="end">17B active</text></g><g class="pt k-open" data-a="pop" style="--i:9"><circle cx="1578" cy="383" r="12"/><text class="nm" x="1550" y="357" text-anchor="end">Qwen3.8 2.4T</text><text class="vl" x="1550" y="387" text-anchor="end">95B active</text></g><g class="pt k-newapi" data-a="pop" style="--i:10"><circle cx="1578" cy="404" r="12"/><text class="nm" x="1550" y="442" text-anchor="end">Qwen4-Max</text><text class="vl" x="1550" y="472" text-anchor="end">71B active, API only</text></g></svg>
+<div class="ab qr-key" data-a="fade" style="--i:12;left:380px;top:390px"><p><i class="kk-o"></i>open weights</p><p><i class="kk-a"></i>API only</p><p><i class="kk-n"></i>Qwen4, new</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">en.wikipedia.org/wiki/Qwen · arXiv 2608.30320 · Alibaba Cloud, 16 Nov 2026 · HF Qwen/Qwen4-35B-A3B</p>
+<aside class="notes">
+Read it like this: right is a bigger model, up is more work per token. Dense models sit on the diagonal: every weight works on every token.
+Everything below the line is mixture of experts: a big brain that wakes only a few experts per token. Qwen4-35B-A3B has 35B weights but only about 3B work on each token, which is why it runs on a laptop.
+Qwen4-Max is the only API-only dot here: 2.4T total, 71B active. Qwen3.8's 2.4T model is open weights.
+</aside>
+</section>
+
+<section class="slide kit" id="qwen-card" data-act="2" data-title="Qwen4">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Qwen4: the newest generation</h2></div>
+<div class="ab q4-p q4-max" data-a="rise" style="--i:2;left:128px;top:330px;width:812px"><p class="q4-date">16 Nov 2026 · API</p><h3>Qwen4-Max</h3><div class="q4-row"><div class="q4-grid"><i class="on" style="--i:4"></i><i class="on" style="--i:4"></i><i class="on" style="--i:4"></i><i class="" style="--i:4"></i><i class="" style="--i:4"></i><i class="" style="--i:4"></i><i class="" style="--i:4"></i><i class="" style="--i:4"></i><i class="" style="--i:4"></i><i class="" style="--i:4"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:5"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i></div><div class="q4-facts"><p class="q4-big">3%</p><p class="q4-sub">of 2.4T weights work per token (71B)</p></div></div><p class="q4-chips"><span>1M context</span><span>native vision</span><span>closed weights</span></p></div>
+<div class="ab q4-p q4-open" data-a="rise" style="--i:4;left:980px;top:330px;width:812px"><p class="q4-date">4 Dec 2026 · open weights</p><h3>Qwen4-35B-A3B</h3><div class="q4-row"><div class="q4-grid"><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="on" style="--i:6"></i><i class="" style="--i:6"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:7"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:11"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:12"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:13"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:14"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i><i class="" style="--i:15"></i></div><div class="q4-facts"><p class="q4-big">~9%</p><p class="q4-sub">of 35B weights work per token (~3B)</p></div></div><p class="q4-chips"><span>1M context</span><span>text, image, video</span><span>Apache 2.0</span></p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Alibaba Cloud press release, 16 Nov 2026 (Qwen4-Max) · huggingface.co/Qwen/Qwen4-35B-A3B model card, Dec 2026</p>
+<aside class="notes">
+Two Qwen4 models are out. Each grid is all of the model's weights; the lit cells are the share that does the work for each token.
+Qwen4-Max: 2.4 trillion weights, 71 billion active, about 3 percent. Closed, on the API since 16 November.
+Qwen4-35B-A3B: the first Qwen4 you can download, 4 December, Apache 2.0. 35B weights, about 3B active, so it runs on a laptop. Both read a million tokens. The model card says the rest of the open Qwen4 series is on its way.
+</aside>
+</section>
+
+<section class="slide kit" id="q-name" data-act="2" data-title="Reading the name">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">How to read a model name</h2></div>
+<p class="ab qn-name" style="left:128px;top:330px;width:1664px"><span class="c1" data-a="pop" style="--i:2">Qwen</span><span class="c2" data-a="pop" style="--i:3">4</span><b>-</b><span class="c3" data-a="pop" style="--i:4">35B</span><b>-</b><span class="c4" data-a="pop" style="--i:5">A3B</span></p>
+<div class="ab qn-cards" style="left:128px;top:560px;width:1664px"><div class="qn-card c1" data-a="rise" style="--i:7"><p class="qn-tag">Qwen</p><p class="qn-t">the family</p><p class="qn-l">models from Alibaba Cloud’s Qwen team</p></div><div class="qn-card c2" data-a="rise" style="--i:8"><p class="qn-tag">4</p><p class="qn-t">the generation</p><p class="qn-l">fourth major release, out Nov and Dec 2026</p></div><div class="qn-card c3" data-a="rise" style="--i:9"><p class="qn-tag">35B</p><p class="qn-t">total size</p><p class="qn-l">35 billion in the main model, plus a 20B lookup table</p></div><div class="qn-card c4" data-a="rise" style="--i:10"><p class="qn-tag">A3B</p><p class="qn-t">active size</p><p class="qn-l">about 3 billion do the work for each token</p></div></div>
+<p class="ab qn-foot mono" data-a="fade" style="--i:12;left:128px;top:820px;width:1664px">35B in the model, 3B per token: that gap is what “mixture of experts” means.</p>
+<p class="ab ksrc" data-a="fade" style="--i:12">huggingface.co/Qwen/Qwen4-35B-A3B model card (35B total, about 3B active per token), Dec 2026 · Alibaba Cloud press release, 16 Nov 2026</p>
+<aside class="notes">
+Decode the name once and every model page makes sense. Qwen is the family. 4 is the generation. 35B is everything stored, which is why the download is big. A3B means active 3B: only about three billion parameters work on each token, which is why it runs fast on a laptop. Same pattern elsewhere: a bigger total number means more memory, a bigger A number means more compute per token.
+</aside>
+</section>
+
+<section class="slide kit" id="q-tiers" data-act="2" data-title="Two ways in">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Two ways in: download it, or call it</h2></div>
+<img class="ab qt-hub" data-a="zoom" style="--i:2;left:912px;top:300px" src="img/qwen/qwen-mark.svg" width="96" height="96" alt="Qwen logo">
+<svg class="ab qt-fork" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0" aria-hidden="true"><path d="M920 360 C 760 360 504 360 504 420" pathLength="1" data-a="draw" style="--i:3"/><path d="M1000 360 C 1160 360 1416 360 1416 420" pathLength="1" data-a="draw" style="--i:3"/></svg>
+<div class="ab qt-card" data-a="rise" style="--i:4;left:128px;top:430px;width:752px"><div class="qt-h"><svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="#8d89f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Open weights</h3><p>Hugging Face · ModelScope</p></div></div><p class="qt-run"><span data-a="pop" style="--i:6">transformers</span><span data-a="pop" style="--i:7">vLLM</span><span data-a="pop" style="--i:8">SGLang</span><span data-a="pop" style="--i:9">llama.cpp</span><span data-a="pop" style="--i:10">Ollama</span><span data-a="pop" style="--i:11">MLX</span></p><p class="qt-foot">Apache 2.0 on most · your hardware, your data</p></div>
+<div class="ab qt-card qt-api" data-a="rise" style="--i:5;left:1040px;top:430px;width:752px"><div class="qt-h"><svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="#8d89f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>API tiers</h3><p>Alibaba Cloud Model Studio</p></div></div><div class="qt-tier qt-max" data-a="left" style="--i:7"><b>Max</b><code>qwen4-max</code><span>reasoning, code</span></div><div class="qt-tier qt-plus" data-a="left" style="--i:8"><b>Plus</b><code>qwen3.7-plus</code><span>balanced</span></div><div class="qt-tier qt-flash" data-a="left" style="--i:9"><b>Flash</b><code>qwen3.8-flash</code><span>fast, low cost</span></div><p class="qt-foot">OpenAI and Anthropic compatible</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">alibabacloud.com/help/en/model-studio/models and newly-released-models, read 19 Dec 2026 · huggingface.co/Qwen/Qwen4-35B-A3B</p>
+<aside class="notes">
+Two doors. Left: download the weights from Hugging Face or ModelScope and run them anywhere: transformers, vLLM, SGLang, llama.cpp, Ollama, MLX. Most are Apache 2.0.
+Right: call the API on Alibaba Cloud Model Studio. Three tiers today: Max (qwen4-max) for hard reasoning and coding, Plus (qwen3.7-plus) balanced, Flash (qwen3.8-flash) fast and cheap.
+qwen4-max speaks both the OpenAI and the Anthropic API formats, so existing tools plug in.
+</aside>
+</section>
+
+<section class="slide kit" id="q-offerings" data-act="2" data-title="Where you meet Qwen">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Where you meet Qwen</h2></div>
+<svg class="ab qo-spokes" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0" aria-hidden="true"><path d="M868 572 Q 884 384 808 384" pathLength="1" data-a="draw" style="--i:3"/><path d="M868 572 Q 812 572 664 572" pathLength="1" data-a="draw" style="--i:4"/><path d="M868 572 Q 884 760 808 760" pathLength="1" data-a="draw" style="--i:5"/><path d="M1052 572 Q 1036 384 1112 384" pathLength="1" data-a="draw" style="--i:6"/><path d="M1052 572 Q 1108 572 1256 572" pathLength="1" data-a="draw" style="--i:7"/><path d="M1052 572 Q 1036 760 1112 760" pathLength="1" data-a="draw" style="--i:8"/></svg>
+<div class="ab qo-core" data-a="zoom" style="--i:2;left:870px;top:482px"><img src="img/qwen/qwen-mark.svg" width="180" height="180" alt="Qwen logo"></div>
+<div class="ab qo-node qo-user" data-a="pop" style="--i:4;left:368px;top:332px;width:440px;height:104px"><b>Qwen app</b><span>100M monthly users in 2 months</span></div>
+<div class="ab qo-node qo-user" data-a="pop" style="--i:5;left:224px;top:520px;width:440px;height:104px"><b>Qwen Studio</b><span>chat at chat.qwen.ai</span></div>
+<div class="ab qo-node qo-user" data-a="pop" style="--i:6;left:368px;top:708px;width:440px;height:104px"><b>QwenWork</b><span>agent app for tasks</span></div>
+<div class="ab qo-node qo-dev" data-a="pop" style="--i:7;left:1112px;top:332px;width:440px;height:104px"><b>QwenCloud API</b><span>Max, Plus, Flash</span></div>
+<div class="ab qo-node qo-dev" data-a="pop" style="--i:8;left:1256px;top:520px;width:440px;height:104px"><b>Token Plan</b><span>credits for coding tools</span></div>
+<div class="ab qo-node qo-dev" data-a="pop" style="--i:9;left:1112px;top:708px;width:440px;height:104px"><b>Qwen Code</b><span>terminal coding agent</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Alibaba Group, 15 Jan 2026 (Qwen app) · Alibaba Cloud press release, 16 Nov 2026 (QwenCloud, QwenWork, Qwen Studio) · qwenlm.github.io/qwen-code-docs, Dec 2026</p>
+<aside class="notes">
+The same models reach people through six doors.
+Qwen app: the consumer app, past 100 million monthly users within two months of launch (Alibaba, Jan 2026). Qwen Studio: chat on the web at chat.qwen.ai. QwenWork: the agent app that does tasks.
+For builders: the QwenCloud API (Max, Plus, Flash), the Token Plan with monthly credits for coding tools, and Qwen Code, an open-source terminal coding agent.
+</aside>
+</section>
+
+<section class="slide kit" id="q-senses" data-act="2" data-title="Beyond text">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1240px"><h2 data-split="words" style="font-size:64px;--i:0">Beyond text: it sees, hears, paints, speaks</h2></div>
+<img class="ab qm-capy" data-a="pop" style="--i:8;left:1452px;top:180px" src="img/qwen/capybara-camera.png" width="150" height="150" alt="Qwen capybara with a camera">
+<img class="ab qm-capy" data-a="pop" style="--i:9;left:1626px;top:180px" src="img/qwen/capybara-music.png" width="150" height="150" alt="Qwen capybara with headphones">
+<div class="ab qm-tile" data-a="rise" style="--i:3;left:128px;top:380px;width:386px"><div class="qm-ic"><svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><circle cx="8" cy="12" r="5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12" r="1.6" fill="#fff"/><path d="M15 8.5c1.2 1 1.2 6 0 7M18 6c2.4 2.4 2.4 9.6 0 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Omni</h3><code>qwen3.8-omni-flash</code><p>text, image, audio and video in</p></div>
+<div class="ab qm-tile" data-a="rise" style="--i:4;left:554px;top:380px;width:386px"><div class="qm-ic"><svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m3 17 5-5 4 4 3-3 6 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.7" fill="#fff"/></svg></div><h3>Image</h3><code>qwen-image-3.0-pro</code><p>renders text down to 10&nbsp;px</p></div>
+<div class="ab qm-tile" data-a="rise" style="--i:5;left:980px;top:380px;width:386px"><div class="qm-ic"><svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9v6l5-3z" fill="#fff"/><path d="M3 8.5h18M3 15.5h18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/></svg></div><h3>Video</h3><code>wan3.0-video</code><p>clips up to 30&nbsp;s from text, image or audio</p></div>
+<div class="ab qm-tile" data-a="rise" style="--i:6;left:1406px;top:380px;width:386px"><div class="qm-ic"><svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><path d="M4 10v4M7.5 7v10M11 4v16M14.5 8v8M18 6v12M21 10v4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Voice</h3><code>qwen-audio-3.1</code><p>speech to text, text to speech, live calls</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Alibaba Cloud Model Studio: Models and Newly released models pages (qwen3.8-omni-flash, qwen-image-3.0-pro, wan3.0-video, qwen-audio-3.1), read 19 Dec 2026</p>
+<aside class="notes">
+Qwen is not only text. Omni: one model that takes text, images, audio and video in (qwen3.8-omni-flash). Image: qwen-image-3.0-pro, known for rendering text, down to 10 pixel type.
+Video: Wan 3.0 makes clips up to 30 seconds from text, image, video or audio input. Voice: the qwen-audio-3.1 line does speech recognition, text to speech and live voice chat.
+</aside>
+</section>
+
+<section class="slide kit" id="q-retrieval" data-act="2" data-title="Embeddings and rerankers">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Search and RAG: embed, then rerank</h2></div>
+<svg class="ab qp-arr" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0" aria-hidden="true"><defs><marker id="qp-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#615ced"/></marker></defs><path d="M342 460 L453 460" pathLength="1" data-a="draw" style="--i:3" marker-end="url(#qp-m)"/><path d="M623 460 L734 460" pathLength="1" data-a="draw" style="--i:5" marker-end="url(#qp-m)"/><path d="M903 460 L1014 460" pathLength="1" data-a="draw" style="--i:7" marker-end="url(#qp-m)"/><path d="M1184 460 L1295 460" pathLength="1" data-a="draw" style="--i:9" marker-end="url(#qp-m)"/><path d="M1465 460 L1576 460" pathLength="1" data-a="draw" style="--i:11" marker-end="url(#qp-m)"/></svg>
+<div class="ab qp-n" data-a="pop" style="--i:2;left:123px;top:390px"><div class="qp-c"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>your docs</b><span>text, image, video</span></div>
+<div class="ab qp-n qp-q" data-a="pop" style="--i:4;left:404px;top:390px"><div class="qp-c"><img src="img/qwen/qwen-mark-mono.svg" width="66" height="66" alt=""></div><b>Embedding</b><span>Qwen3 (VL) Embedding</span></div>
+<div class="ab qp-n" data-a="pop" style="--i:6;left:685px;top:390px"><div class="qp-c"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="6" width="12" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#fff"/></svg></div><b>vectors</b><span>cut smaller</span></div>
+<div class="ab qp-n" data-a="pop" style="--i:8;left:965px;top:390px"><div class="qp-c"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m15.5 15.5 5 5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>top-K search</b><span>nearest matches</span></div>
+<div class="ab qp-n qp-q" data-a="pop" style="--i:10;left:1246px;top:390px"><div class="qp-c"><img src="img/qwen/qwen-mark-mono.svg" width="66" height="66" alt=""></div><b>Reranker</b><span>Qwen3-Reranker</span></div>
+<div class="ab qp-n" data-a="pop" style="--i:12;left:1527px;top:390px"><div class="qp-c"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 9h8M8 12.5h5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>answer</b><span>with sources</span></div>
+<div class="ab qp-s" data-a="rise" style="--i:14;left:128px;top:690px;width:528px"><p class="qp-b">#1</p><p class="qp-l">MTEB multilingual, 70.58</p><p class="qp-m">Qwen3-Embedding-8B, Jun 2025</p></div>
+<div class="ab qp-s" data-a="rise" style="--i:15;left:696px;top:690px;width:528px"><p class="qp-b">77.8</p><p class="qp-l">MMEB-V2, text + images + video</p><p class="qp-m">Qwen3-VL-Embedding-8B, Jan 2026</p></div>
+<div class="ab qp-s" data-a="rise" style="--i:16;left:1264px;top:690px;width:528px"><p class="qp-b">0.6B · 4B · 8B</p><p class="qp-l">sizes, Apache 2.0</p><p class="qp-m">embedding and reranker</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">qwenlm.github.io/blog/qwen3-embedding, 5 Jun 2025 · arXiv 2601.04720 (Qwen3-VL-Embedding and Reranker), Jan 2026</p>
+<aside class="notes">
+The quiet workhorses. Qwen3-Embedding turns your documents into vectors, a fast search finds the nearest matches, and Qwen3-Reranker re-scores the top few so the answer is grounded in the right sources.
+Vectors can be cut to a smaller size (Matryoshka training): smaller and faster, or bigger and sharper. The 8B embedder was number 1 on the MTEB multilingual leaderboard at launch (70.58, June 2025). Qwen3-VL-Embedding puts text, images and video in one space: 77.8 on MMEB-V2.
+All three sizes are Apache 2.0, so the whole RAG stack can run on your own servers.
+</aside>
+</section>
+
+<section class="slide kit" id="q-plugs" data-act="2" data-title="Qwen plugs in">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">New in 2026: Qwen plugs in everywhere</h2></div>
+<div class="ab qg-col" data-a="rise" style="--i:2;left:128px;top:330px;width:528px"><div class="qg-h"><div class="qg-ic"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 18.5h2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>In daily life</h3><p>Qwen app, Jan 2026</p></div></div><p class="qg-chips"><span data-a="pop" style="--i:5.0">Taobao</span><span data-a="pop" style="--i:5.5">Alipay</span><span data-a="pop" style="--i:6.0">Fliggy</span><span data-a="pop" style="--i:6.5">Amap</span><span data-a="pop" style="--i:7.0">Taobao Instant Commerce</span></p></div>
+<div class="ab qg-col" data-a="rise" style="--i:3;left:696px;top:330px;width:528px"><div class="qg-h"><div class="qg-ic"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>In your tools</h3><p>one API, two formats</p></div></div><p class="qg-chips"><span data-a="pop" style="--i:7.0">OpenAI format</span><span data-a="pop" style="--i:7.5">Anthropic format</span><span data-a="pop" style="--i:8.0">OpenRouter</span><span data-a="pop" style="--i:8.5">Together AI</span><span data-a="pop" style="--i:9.0">Qwen Code</span></p></div>
+<div class="ab qg-col" data-a="rise" style="--i:4;left:1264px;top:330px;width:528px"><div class="qg-h"><div class="qg-ic"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20h8M12 16v4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>On your machine</h3><p>Qwen4-35B-A3B runs in</p></div></div><p class="qg-chips"><span data-a="pop" style="--i:9.0">transformers</span><span data-a="pop" style="--i:9.5">vLLM</span><span data-a="pop" style="--i:10.0">SGLang</span><span data-a="pop" style="--i:10.5">llama.cpp</span><span data-a="pop" style="--i:11.0">Ollama</span><span data-a="pop" style="--i:11.5">MLX</span><span data-a="pop" style="--i:12.0">Docker Model Runner</span></p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Alibaba Group, 15 Jan 2026 (Qwen app) · Model Studio newly released models, qwen4-max · together.ai and openrouter.ai Qwen4-Max model pages · hub.docker.com/r/ai/qwen4 · huggingface.co/Qwen/Qwen4-35B-A3B</p>
+<aside class="notes">
+Three kinds of integration this year.
+Daily life: since January the Qwen app does tasks inside Alibaba's own apps: Taobao shopping, Alipay payments, Fliggy travel, Amap maps, Taobao Instant Commerce delivery.
+Developer tools: qwen4-max speaks both the OpenAI and the Anthropic API formats, so tools built for either just work. Also on OpenRouter and Together AI, and in Qwen Code.
+Your machine: Qwen4-35B-A3B runs in transformers, vLLM, SGLang, llama.cpp, Ollama, MLX and Docker Model Runner.
+</aside>
+</section>
+
+<section class="slide kit" id="q-cc-price" data-act="2" data-title="Qwen prices">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Pick the size for the job</h2><p class="lede ksub" data-a="fade" style="--i:4">Qwen models on Command Code, USD per 1M output tokens</p></div>
+<div class="ab cp-row cp-flash" style="left:128px;top:352px;width:1664px;--i:3"><span class="cp-l" data-a="fade" style="--i:3">Qwen 3.7 Flash</span><span class="cp-b" data-a="grow" style="--i:3;width:16px"></span><span class="cp-v" data-a="pop" style="--i:4">$0.13</span><span class="cp-n">in $0.03 · cached $0.006</span></div>
+<div class="ab cp-row cp-flash" style="left:128px;top:430px;width:1664px;--i:4"><span class="cp-l" data-a="fade" style="--i:4">Qwen 3.8 Omni Flash</span><span class="cp-b" data-a="grow" style="--i:4;width:60px"></span><span class="cp-v" data-a="pop" style="--i:5">$0.47</span><span class="cp-n">in $0.15 · cached $0.016</span></div>
+<div class="ab cp-row cp-flash" style="left:128px;top:508px;width:1664px;--i:5"><span class="cp-l" data-a="fade" style="--i:5">Qwen 3.8 Flash</span><span class="cp-b" data-a="grow" style="--i:5;width:60px"></span><span class="cp-v" data-a="pop" style="--i:6">$0.47</span><span class="cp-n">in $0.16 · cached $0.016</span></div>
+<div class="ab cp-row cp-mid" style="left:128px;top:586px;width:1664px;--i:6"><span class="cp-l" data-a="fade" style="--i:6">Qwen 3.8 27B</span><span class="cp-b" data-a="grow" style="--i:6;width:380px"></span><span class="cp-v" data-a="pop" style="--i:7">$3.00</span><span class="cp-n">in $0.40 · cached $0.04</span></div>
+<div class="ab cp-row cp-max" style="left:128px;top:664px;width:1664px;--i:7"><span class="cp-l" data-a="fade" style="--i:7">Qwen 4 Max</span><span class="cp-b" data-a="grow" style="--i:7;width:570px"></span><span class="cp-v" data-a="pop" style="--i:8">$4.50</span><span class="cp-n">in $1.50 · cached $0.075</span></div>
+<div class="ab cp-row cp-mid" style="left:128px;top:742px;width:1664px;--i:8"><span class="cp-l" data-a="fade" style="--i:8">Qwen 3.8 Max</span><span class="cp-b" data-a="grow" style="--i:8;width:760px"></span><span class="cp-v" data-a="pop" style="--i:9">$6.00</span><span class="cp-n">in $2.00 · cached $0.25</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">commandcode.ai/docs/enterprise, read 18 Dec 2026 (input, cached input and output per 1M tokens)</p>
+<aside class="notes">
+One family, a 46x price range on output. The Flash models cost cents: Qwen 3.7 Flash is 13 cents per million output tokens.
+Note the top two: the new Qwen 4 Max is cheaper than Qwen 3.8 Max on every line, $1.50 against $2.00 in, $4.50 against $6.00 out, and cached input is 7.5 cents.
+Use Flash for the bulk of agent steps, Max when the task is hard.
+</aside>
+</section>
+
+<section class="slide kit kbarsl" id="ram" data-act="2" data-title="RAM">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">The catch is RAM</h2></div>
+<div class="ab krow" style="left:128px;top:409px;height:78px;--i:2"><span class="kl" data-a="fade" style="--i:2">Typical laptop</span><span class="kb k-closed" data-a="grow" style="--i:2;width:372px"></span><span class="kv" data-a="pop" style="--i:4">16 GB</span><span class="kn">not enough</span></div>
+<div class="ab krow" style="left:128px;top:501px;height:78px;--i:3"><span class="kl" data-a="fade" style="--i:3">LM Studio minimum</span><span class="kb k-warn" data-a="grow" style="--i:3;width:511px"></span><span class="kv" data-a="pop" style="--i:5">22 GB</span><span class="kn">per LM Studio</span></div>
+<div class="ab krow" style="left:128px;top:593px;height:78px;--i:4"><span class="kl" data-a="fade" style="--i:4">In use, 4-bit (LM Studio)</span><span class="kb k-warn" data-a="grow" style="--i:4;width:721px"></span><span class="kv" data-a="pop" style="--i:6">~31 GB</span><span class="kn">reported</span></div>
+<div class="ab krow" style="left:128px;top:685px;height:78px;--i:5"><span class="kl" data-a="fade" style="--i:5">Ollama Q4_K_M download</span><span class="kb k-red" data-a="grow" style="--i:5;width:860px"></span><span class="kv" data-a="pop" style="--i:7">37 GB</span><span class="kn">qwen4:35b-a3b</span></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">LM Studio model page · ollama.com/library/qwen4 · Geeky Gadgets, 11 Dec 2026</p>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<aside class="notes">
+This is why your laptop sounds like a jet.
+</aside>
+</section>
+
+<section class="slide kit" id="meme-disaster" data-act="2" data-title="Disaster girl">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<figure class="print kmeme" style="--r:-1.2deg;--p:0;--d:0ms;left:532px;top:202px;width:856px"><div class="mwrap" style="height:620px"><img src="img/memes/templates/disaster-girl.png" width="962" height="720" alt=""><span class="mcap m-imp" style="left:2%;top:2%;width:96%;height:20%;font-size:5.6cqw;rotate:0deg">ollama run qwen4 on a 16&nbsp;GB laptop</span><span class="mcap m-imp" style="left:2%;top:80%;width:96%;height:18%;font-size:5.6cqw;rotate:0deg">Chrome tabs: 0</span></div><figcaption></figcaption></figure>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<aside class="notes">
+Meme beat right after the demo.
+</aside>
+</section>
+
+<section class="slide kit" id="install" data-act="2" data-title="Install">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>04 Qwen</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-green" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Two commands to a local model</h2></div>
+<div class="ab kterm" data-a="rise" style="--i:2;left:128px;top:360px;width:1664px;font-size:40px"><p class="kbar"><i></i><i></i><i></i><span>zsh</span></p><p class="tl tc2" data-a="fade" style="--i:3"># Ollama 0.40.21 or newer, about 37 GB</p><p class="tl" data-a="type" style="--i:4"><b>$</b> ollama run qwen4:35b-a3b</p><p class="tl" data-a="fade" style="--i:5"></p><p class="tl tc2" data-a="fade" style="--i:6"># or LM Studio CLI, about 22 GB</p><p class="tl" data-a="type" style="--i:7"><b>$</b> lms get qwen/qwen4-35b-a3b</p><p class="tl" data-a="type" style="--i:8"><b>$</b> lms load qwen/qwen4-35b-a3b</p></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">ollama.com/library/qwen4 · lmstudio.ai model page qwen/qwen4-35b-a3b</p>
+<div class="ab qw-lock" data-a="fade" style="--i:1;right:128px;top:82px;display:flex;align-items:center;gap:14px"><img src="img/qwen/qwen-mark.svg" width="52" height="52" alt="Qwen logo"><span style="font-weight:800;font-size:34px;letter-spacing:-.5px;color:#f2f1ee">Qwen</span></div>
+<aside class="notes">
+Pull before the talk. Venue Wi-Fi will not download 37 GB.
+</aside>
+</section>
+
+<section class="slide kit kstate" id="stmt-close" data-act="5" data-title="Close">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Outro</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab kst" style="left:128px;top:0;width:1664px;height:1080px"><p class="statement" data-split="words" style="font-size:112px">Open models can do <span class="mark" data-a="hl" style="--hd:1.2s">anything</span>.</p></div>
+<aside class="notes">
+The closing line. Say it slowly.
+</aside>
+</section>
+
+<section class="slide kit" id="try" data-act="5" data-title="Try it today">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Outro</p>
+<p class="ab no handle"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@vipulgupta2048</span></p>
+<div class="kbg kbg-green" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:84px;--i:0">Try it today</h2></div>
+<div class="ab kterm" data-a="rise" style="--i:2;left:128px;top:330px;width:1664px;font-size:38px"><p class="kbar"><i></i><i></i><i></i><span>tonight.sh</span></p><p class="tl tc2" data-a="fade" style="--i:3"># a local model, free, private</p><p class="tl" data-a="type" style="--i:4"><b>$</b> ollama run qwen4:35b-a3b</p><p class="tl" data-a="fade" style="--i:5"></p><p class="tl tc2" data-a="fade" style="--i:6"># open models with a harness</p><p class="tl tc2" data-a="fade" style="--i:7"># commandcode.ai  ·  Go $1 (₹92)  ·  GOAT $10 (₹924) a month, plus fee</p><p class="tl" data-a="fade" style="--i:8"></p><p class="tl tc2" data-a="fade" style="--i:9"># the demo prompts: last slide of this deck</p></div>
+<aside class="notes">
+Leave this up during questions.
+</aside>
+</section>
+
+<section class="slide kit" id="thanks" data-act="5" data-title="Thank you">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>The end · Q&amp;A</p>
+<p class="ab no">52 / 55</p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+
+<div class="qr-frame tq-frame" data-a="pop" style="--i:1;left:128px;top:190px;width:660px;height:660px;padding:40px"><img src="img/qr-talk.png" width="580" height="580" style="width:580px;height:580px" alt="QR code that opens the slides for this talk"></div>
+<div class="ab tq-text" style="left:900px;top:190px;width:892px;height:660px">
+  <h1 data-a="rise" style="--i:2;font-size:150px">That’s a <span class="mark">wrap!</span></h1>
+  <p class="lede" data-a="rise" style="--i:4">Scan the QR code to get the slides</p>
+  <p class="lede" data-a="rise" style="--i:5">Vipul Gupta <span style="color:var(--blue-m)">/</span> Command Code<br>@vipulgupta2048</p>
+</div>
+<aside class="notes">
+Thank you. Let the QR code land, then open questions. Before the talk, scan it once from the back of the room to check it opens and reads from there.
+</aside>
+</section>
+
+<section class="slide kit" id="sources" data-act="5" data-appendix data-title="Sources">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Appendix</p>
+<p class="ab no">53 / 55</p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Sources</h2></div>
+<ul class="ab srcs" style="left:128px;top:330px;width:1664px"><li data-a="fade" style="--i:1">Vals.ai Terminal-Bench 4.1 (17 Dec 2026) and SWE-bench Verified (1 Sep 2026)</li><li data-a="fade" style="--i:2">OpenRouter State of AI 2026 · composio.dev/bench harness compare (15 Oct 2026)</li><li data-a="fade" style="--i:3">Artificial Analysis Coding Agent Index via AlphaSignal (16 Dec) and AI Weekly (10 Dec 2026)</li><li data-a="fade" style="--i:4">Akita on Rails (22 Aug 2026) · Digital Applied (Aug, Nov 2026)</li><li data-a="fade" style="--i:5">arXiv 2604.22750 agent token use · docs.sarvam.ai pricing (19 Dec 2026) · commandcode.ai model prices (19 Dec 2026)</li><li data-a="fade" style="--i:6">DeepSeek, Anthropic, OpenAI API pricing · commandcode.ai pricing and docs (18 Dec 2026)</li><li data-a="fade" style="--i:7">Qwen: HF model cards, huggingface.co/blog/qwen4, Alibaba Cloud press room and Model Studio docs, qwenlm.github.io, arXiv 2601.04720, 2608.30320 · Docker Hub ai/qwen4</li><li data-a="fade" style="--i:8">commandcode.ai docs: /design, taste, model prices · Command Code blog (May 2026) · vLLM tool calling docs · LM Studio · Ollama</li><li data-a="fade" style="--i:9">Sarvam Token Factory via MarkTechPost · Cursor Start via TechCrunch · The Dialogue · Activate</li><li data-a="fade" style="--i:10">SemiAnalysis via Tom’s Guide · Upbound · Epoch AI · a16z · BleepingComputer · The New Stack · The Next Web</li><li data-a="fade" style="--i:11">USD/INR 92.37 (tradingeconomics, 18 Dec 2026). All rupee costs are estimates at list prices.</li></ul>
+<aside class="notes">
+Full links are in the working notes and README.
+</aside>
+</section>
+
+<section class="slide kit" id="meme-kit" data-act="5" data-appendix data-title="Meme kit">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Appendix</p>
+<p class="ab no">54 / 55</p>
+<div class="kbg kbg-violet" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">The meme kit</h2><p class="lede ksub" data-a="fade" style="--i:4">meme("drake", ["top", "bottom"], left, top, width)</p></div>
+<div class="ab mk" style="left:128px;top:390px;width:1664px"><figure class="mk-c" data-a="pop" style="--i:0"><img src="img/memes/templates/drake.png" alt=""><figcaption>drake</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:1"><img src="img/memes/templates/distracted-boyfriend.png" alt=""><figcaption>distracted-boyfriend</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:2"><img src="img/memes/templates/disaster-girl.png" alt=""><figcaption>disaster-girl</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:3"><img src="img/memes/templates/two-buttons.png" alt=""><figcaption>two-buttons</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:4"><img src="img/memes/templates/this-is-fine.png" alt=""><figcaption>this-is-fine</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:5"><img src="img/memes/templates/trade-offer.png" alt=""><figcaption>trade-offer</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:6"><img src="img/memes/templates/always-has-been.png" alt=""><figcaption>always-has-been</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:7"><img src="img/memes/templates/expanding-brain.png" alt=""><figcaption>expanding-brain</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:8"><img src="img/memes/templates/uno-draw-25.png" alt=""><figcaption>uno-draw-25</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:9"><img src="img/memes/templates/paisa-double.png" alt=""><figcaption>paisa-double</figcaption></figure><figure class="mk-c" data-a="pop" style="--i:10"><img src="img/memes/templates/scheme-nahi.png" alt=""><figcaption>scheme-nahi</figcaption></figure></div>
+<aside class="notes">
+The reusable meme library: templates in img/memes/templates, caption boxes in MEME_TPL in tools/lib.py.
+</aside>
+</section>
+
+<section class="slide kit" id="prompts" data-act="5" data-appendix data-title="Demo prompts">
+<div class="panel"></div>
+<p class="chip ab act" data-a="fade"><span class="sl">//</span>Appendix</p>
+<p class="ab no">55 / 55</p>
+<div class="kbg kbg-green" aria-hidden="true"></div>
+<div class="ab khead" style="left:128px;top:190px;width:1660px"><h2 data-split="words" style="font-size:72px;--i:0">Demo prompts, copy and paste</h2></div>
+<div class="ab kdemo-r" style="left:128px;top:320px;width:1664px"><div class="kprompt" data-a="rise" style="--i:2"><b>Demo 1 · cmd -m deepseek/deepseek-v4.1-flash --effort high</b><p>The tests are failing. Run them, find the bug in the source code (not in the tests), fix it, and run the tests again to show they pass.</p></div><div class="kprompt" data-a="rise" style="--i:3"><b>Demo 1 backup</b><p>Write a script that finds duplicate files in a folder and prints them in groups, with a test.</p></div></div>
+<p class="ab ksrc" data-a="fade" style="--i:12">Demo 1 tested on Vipul’s Mac, 18 Dec 2026</p>
+<aside class="notes">
+Cheat sheet for the demos.
+</aside>
+</section>
+
+</div>
+</main>
+
+<nav class="ui" aria-label="Deck controls">
+  <button type="button" data-act="prev" aria-label="Previous">&#8592;</button>
+  <button type="button" data-act="next" aria-label="Next">&#8594;</button>
+  <div class="track"></div>
+  <span class="time">00:00</span>
+  <button type="button" data-act="motion">Motion on</button>
+  <button type="button" data-act="notes">Notes</button>
+  <button type="button" data-act="full">Full screen</button>
+</nav>
+<div class="notes-pane" aria-live="polite"></div>
+<div class="help">→ / space / click  next<br>←  back<br>N  speaker notes<br>S  speaker window<br>M  motion on/off<br>F  full screen<br>B  blank screen<br>?  this help</div>
+
+<script src="js/deck.js"></script>
+<script>/* dev only: index.html?ruler loads tools/ruler.js (layout audit and overlay, R toggles it). Without ?ruler nothing loads. */
+if (/[?&]ruler(=|&|$)/.test(location.search)) { const s = document.createElement('script'); s.src = 'tools/ruler.js'; document.head.appendChild(s); }</script>
+</body>
+</html>

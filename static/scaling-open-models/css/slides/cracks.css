@@ -1,0 +1,2 @@
+/* cracks: two-line step titles break evenly (no lone last word) */
+#cracks .kstep h3 { text-wrap: balance; }

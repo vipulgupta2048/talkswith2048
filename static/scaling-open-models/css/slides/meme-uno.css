@@ -1,0 +1,2 @@
+/* the card caption sits fully inside the white oval of the card, clear of its black border */
+#meme-uno .mcap.m-ink:nth-of-type(1) { left: 14% !important; top: 27% !important; width: 27% !important; height: 22% !important; font-size: 3.9cqw !important; }

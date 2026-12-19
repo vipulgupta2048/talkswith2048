@@ -1,0 +1,10 @@
+#stat-78 .wf { display: grid; grid-template-columns: repeat(10, 30px); gap: 7px; }
+#stat-78 .wf i { display: block; width: 30px; height: 30px; border-radius: 7px; background: #1b1b22; border: 1px solid #2a2a33; }
+#stat-78 .wf i.was { background: var(--blue-m); border-color: var(--blue-m); }
+#stat-78 .wf i.now { background: var(--green-m); border-color: var(--green-m); box-shadow: 0 0 14px rgba(61, 220, 132, .35); }
+#stat-78.is-active .wf i.was, #stat-78.is-active .wf i.now { animation: wf-in .35s var(--e-out, ease-out) calc(var(--d) + var(--k) * 12ms) both; }
+@keyframes wf-in { from { transform: scale(.2); opacity: 0; } }
+#stat-78 .wf-big { font-weight: 800; font-size: 96px; line-height: 1; margin: 0; }
+#stat-78 .wf-big.was { color: var(--blue); } #stat-78 .wf-big.now { color: var(--green-m); text-shadow: 0 0 60px rgba(61, 220, 132, .4); }
+#stat-78 .wf-lab { font-family: var(--mono); font-size: 30px; color: #b9b8c9; margin: 0; }
+#stat-78 .wf-note { font-size: 34px; line-height: 1.35; color: #d8d7e0; }

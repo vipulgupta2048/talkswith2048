@@ -1,0 +1,75 @@
+/* @order 0010 */
+/* Per-slide pieces and their motion. Shared system lives in deck.css. */
+
+/* icons */
+.box .icon { width: 46px; height: 46px; stroke-width: 2.4; }
+.icon.big { width: 76px; height: 76px; stroke-width: 2; }
+.icon.inv { stroke: var(--paper); width: 30px; height: 30px; }
+.icon.inv.sm { width: 26px; height: 26px; fill: var(--paper); }
+.frame .icon, .step .icon { width: 60px; height: 60px; }
+.card .icon { width: 110px; height: 110px; stroke-width: 1.8; }
+
+/* section slides: outlined act number */
+.bignum { font-weight: 800; font-size: 420px; line-height: .9; letter-spacing: -12px; color: transparent; -webkit-text-stroke: 5px var(--ink); }
+
+/* @order 0080 */
+/* bet */
+.ghost { font-weight: 800; font-size: 330px; line-height: 1; letter-spacing: -8px; color: transparent; -webkit-text-stroke: 4px var(--ink); opacity: .55; }
+.sect-text { display: flex; flex-direction: column; gap: 28px; }
+
+/* thanks: QR frame + closing text */
+.qr-frame { position: absolute; width: 540px; height: 540px; box-sizing: border-box; padding: 45px; background: var(--white); border: var(--stroke); border-radius: 36px; }
+.qr-frame img { display: block; width: 450px; height: 450px; }
+/* @order 0110 */
+.print, .sticker { position: absolute; margin: 0; padding: 22px 14px 0; background: var(--white); border: var(--stroke); border-radius: 10px;
+  box-shadow: 8px 10px 0 rgba(30, 30, 30, .14); transform: rotate(var(--r, 0deg)); }
+.print::before, .sticker::before { content: ""; position: absolute; left: 50%; top: -17px; width: 96px; height: 30px; margin-left: -48px; transform: rotate(-3deg);
+  background: rgba(255, 212, 39, .75); border: 2px solid rgba(30, 30, 30, .25); }
+.print img, .sticker img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+.print figcaption, .sticker figcaption { height: 54px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 22px; line-height: 1; white-space: nowrap; }
+.is-active .print { animation: land .75s var(--ease) calc(1000ms + var(--p, 0) * 450ms) both; }
+@keyframes land { 0% { opacity: 0; transform: translateY(-140px) rotate(calc(var(--r) - 9deg)) scale(1.1); }
+  60% { opacity: 1; } 100% { opacity: 1; transform: rotate(var(--r)); } }
+
+/* stickers: a meme or post dropped on a slide by one click, in the style of the bio prints. Built by sticker() in tools/build.py.
+   --r rotation, --d extra delay (a second card lands 150ms after the first), --tape tape colour.
+   A sticker is a .fragment (the click reveal in js/deck.js) but, unlike other fragments, it is fully hidden until its click.
+   data-overlay tells tools/ruler.js that covering content is deliberate. Under body.no-motion it simply appears. */
+.sticker { z-index: 5; --tape: rgba(255, 212, 39, .75); }
+.sticker::before { background: var(--tape); }
+.sticker figcaption { height: 46px; }
+.sticker.fragment { opacity: 0; visibility: hidden; filter: none; transition: none; transform: rotate(var(--r, 0deg)); }
+.sticker.fragment.visible { opacity: 1; visibility: visible; animation: slap var(--dur) var(--ea-pop) var(--d, 0ms) both; }
+@keyframes slap { from { opacity: 0; transform: translateY(-90px) rotate(calc(var(--r) - 7deg)) scale(calc(1 + (1 - var(--pop-s)) * .35)); } }
+
+/* @order 0130 */
+/* ---------- Stage 3 set pieces ---------- */
+/* shared: one-frame-ish white flash on a slide (::after of the slide), and a camera thud. Both use properties that never touch layout:
+   opacity, and the individual scale / rotate properties (the slow camera push in deck.css animates scale too; the thud wins while it runs). */
+#act4::after, #reveal::after { content: ""; position: absolute; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; }
+@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+@keyframes thud { from { scale: 1.07; rotate: -.5deg; } 35% { scale: 1.03; rotate: .3deg; } to { scale: 1; rotate: 0deg; } }
+
+/* @order 0200 */
+/* ---------- Act I explainers: dictionary, comic, diagrams. Every loop rests on a complete frame (the base CSS). ---------- */
+/* swappable media frames: a placeholder when no file is set */
+.print video { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+.mf { display: block; width: 100%; object-fit: cover; background: var(--yellow-l); }
+.ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 40px; text-align: center;
+  border: 3px dashed var(--ink); font-family: var(--mono); font-size: 40px; line-height: 1.3;
+  background: repeating-linear-gradient(135deg, var(--yellow-l) 0 28px, #fff3cf 28px 56px); }
+.ph b { font-family: var(--sans); font-weight: 800; font-size: 26px; letter-spacing: 4px; background: var(--ink); color: var(--paper); padding: 4px 20px; border-radius: 999px; }
+
+/* @order 0290 */
+/* ---------- diagrams from the NotebookLM pass: how-harness (engineered loop), how-gate, how-memory, pattern-loop, how-subagents ---------- */
+.hsub { font-family: var(--mono); font-weight: 400; font-size: 22px; line-height: 1.2; opacity: .8; }
+
+/* beats: a click-revealed beat of a meme or set piece. Add class "bx fragment" and data-f="N" to the element. It is hidden until its click,
+   then lands with one 0.6s entrance. data-a children inside it hold their entrance until the click too (give them small --i, 0 to 6).
+   Base CSS of the beat is its final state; ?still and print show every fragment. */
+.bx.fragment { opacity: 0; visibility: hidden; filter: none; transition: none; }
+.bx.fragment.visible { opacity: 1; visibility: visible; animation: btIn .6s var(--ea-pop, cubic-bezier(.2, .9, .3, 1.2)) var(--d, 0ms) both; }
+.bx.fragment.bxs.visible { animation-name: btStamp; animation-duration: .5s; }
+.is-active .bx.fragment:not(.visible) [data-a] { animation-name: none; }
+@keyframes btIn { from { opacity: 0; translate: 0 44px; scale: .94; } }
+@keyframes btStamp { from { opacity: 0; scale: 1.5; rotate: -4deg; } }

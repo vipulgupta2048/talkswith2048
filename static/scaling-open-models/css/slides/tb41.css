@@ -1,0 +1,13 @@
+#tb41 .tbs { pointer-events: none; }
+#tb41 .gr line { stroke: #26262f; stroke-width: 2; }
+#tb41 .tk { font-family: var(--mono); font-size: 24px; fill: #8b8a99; }
+#tb41 .ax { font-family: var(--mono); font-size: 24px; fill: #b9b8c9; }
+#tb41 .pt circle { fill: #6a6a78; }
+#tb41 .pt .nm { font-weight: 700; font-size: 28px; fill: #f2f1ee; }
+#tb41 .pt .vl { font-family: var(--mono); font-size: 22px; fill: #b9b8c9; }
+#tb41 .pt.k-win circle { fill: var(--green-m); filter: drop-shadow(0 0 14px rgba(61, 220, 132, .7)); }
+#tb41 .pt.k-win .nm { fill: var(--green-m); }
+#tb41 .pt.k-open circle { fill: var(--blue-m); filter: drop-shadow(0 0 12px rgba(97, 92, 237, .7)); }
+#tb41 .pt.k-open .nm { fill: var(--blue); }
+#tb41 .pt.k-red circle { fill: var(--red-m); }
+#tb41 .pt { transform-box: fill-box; transform-origin: center; }

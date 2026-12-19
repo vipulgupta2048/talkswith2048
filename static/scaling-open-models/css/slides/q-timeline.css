@@ -1,0 +1,10 @@
+/* q-timeline: one axis, seven generations; the last one carries the Qwen mark */
+#q-timeline .qt-axis { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #2e2e38, var(--blue-m)); }
+#q-timeline .qt-gen { display: flex; flex-direction: column; align-items: flex-start; }
+#q-timeline .qt-when { font-family: var(--mono); font-size: 26px; color: var(--blue); height: 140px; display: flex; align-items: flex-end; padding-bottom: 14px; }
+#q-timeline .qt-gen i { display: block; width: 32px; height: 32px; border-radius: 50%; background: var(--paper); border: 5px solid var(--blue-m); margin-bottom: 26px; }
+#q-timeline .qt-gen h3 { font-size: 50px; line-height: 1.1; }
+#q-timeline .qt-what { font-family: var(--mono); font-size: 24px; color: #b9b8c9; margin-top: 12px; line-height: 1.35; }
+#q-timeline .qt-mark { margin: -20px 0 0 -20px; filter: drop-shadow(0 0 24px rgba(97, 92, 237, .8)); }
+#q-timeline .qt-now h3 { color: var(--blue); font-size: 58px; }
+#q-timeline .qt-now .qt-what { color: #f2f1ee; }

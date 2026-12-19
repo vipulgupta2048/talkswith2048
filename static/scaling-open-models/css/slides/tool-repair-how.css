@@ -1,0 +1,32 @@
+/* tool-repair-how: broken call -> validate -> read errors -> try fixes -> run (green) or readable retry (orange), plus a bypass for valid calls */
+#tool-repair-how .rh-node { box-sizing: border-box; width: 262px; height: 140px; border-radius: 22px; background: var(--white); border: 2px solid #2e2e38;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 22px; z-index: 2; }
+#tool-repair-how .rh-node b { font-size: 32px; line-height: 1.08; }
+#tool-repair-how .rh-node span { font-size: 24px; line-height: 1.2; color: #b9b8c9; }
+#tool-repair-how .rh-node code { font-family: var(--mono); font-size: 22px; color: var(--red-m); white-space: nowrap; }
+#tool-repair-how .rh-bad { border-color: var(--red-m); } #tool-repair-how .rh-bad b { color: var(--red-m); }
+#tool-repair-how .rh-fix { border-color: var(--blue-m); box-shadow: var(--violet-glow); } #tool-repair-how .rh-fix b { color: var(--blue); }
+#tool-repair-how .rh-svg { pointer-events: none; }
+#tool-repair-how .rh-arrow { fill: none; stroke: #8d89f7; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#tool-repair-how .rh-ok { stroke: var(--green-m); } #tool-repair-how .rh-no { stroke: var(--yellow-m); }
+#tool-repair-how .rh-dash { stroke: #615ced; stroke-width: 3; }
+#tool-repair-how.is-active .rh-dash { animation-name: fade; }
+#tool-repair-how .rh-bylab { font-size: 24px; color: var(--green-m); }
+#tool-repair-how .rh-out { box-sizing: border-box; width: 344px; height: 120px; border-radius: 22px; background: #050507; border: 2px solid;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 24px; z-index: 2; }
+#tool-repair-how .rh-out b { font-size: 30px; line-height: 1.1; } #tool-repair-how .rh-out span { font-size: 22px; line-height: 1.2; color: #b9b8c9; }
+#tool-repair-how .rh-a { border-color: var(--green-m); box-shadow: 0 0 50px #3ddc8433; } #tool-repair-how .rh-a b { color: var(--green-m); }
+#tool-repair-how .rh-b { border-color: var(--yellow-m); } #tool-repair-how .rh-b b { color: var(--yellow); }
+#tool-repair-how .rh-fixlab { font-size: 24px; color: #8b8a99; letter-spacing: 2px; text-transform: uppercase; }
+#tool-repair-how .rh-chips { display: flex; gap: 28px; }
+#tool-repair-how .rh-chips code { font-family: var(--mono); font-size: 26px; color: var(--ink); background: var(--blue-l); border: 2px solid var(--blue-m);
+  border-radius: 14px; padding: 8px 18px; white-space: nowrap; }
+/* a packet runs the line: broken call -> fixes -> run */
+#tool-repair-how .rh-loop { width: 1664px; height: 440px; pointer-events: none; z-index: 1; }
+#tool-repair-how .rh-dot { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  background: var(--green-m); box-shadow: 0 0 22px var(--green-m); offset-path: path('M130 220 L1120 220 L1290 200 L1492 120'); offset-distance: 100%; offset-rotate: 0deg; }
+#tool-repair-how.is-active .rh-dot { animation: rh-run 3.6s var(--e-inout) 2.2s infinite both; }
+@keyframes rh-run { from { offset-distance: 0%; background: var(--red-m); box-shadow: 0 0 22px var(--red-m); }
+  60% { background: var(--red-m); box-shadow: 0 0 22px var(--red-m); } 72% { background: var(--green-m); box-shadow: 0 0 22px var(--green-m); }
+  to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { #tool-repair-how.is-active .rh-dot { animation: none; } }

@@ -1,0 +1,45 @@
+/* no-design: two drawn landing pages. Left: the generated default, its tells marked in red. Right: a considered layout, marked in green. */
+#no-design .nd-lab { font-size: 24px; color: #8b8a99; letter-spacing: 2px; text-transform: uppercase; }
+#no-design .nd-right { overflow: visible; }
+#no-design .nd-right > * { position: absolute; left: 0; }
+#no-design .nd-right > .nd-lab { top: 0; }
+#no-design .nd-frame { box-sizing: border-box; border-radius: 22px; overflow: hidden; }
+#no-design .nd-frame i, #no-design .nd-frame p, #no-design .nd-frame div, #no-design .nd-frame b { position: absolute; display: block; }
+#no-design .nd-nav { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex !important; align-items: center; gap: 22px; padding: 0 30px; }
+#no-design .nd-nav i { position: static !important; }
+#no-design .nd-bar { height: 12px; border-radius: 6px; background: #3a3a48; }
+#no-design .nd-c { left: 50%; translate: -50% 0; }
+/* the default */
+#no-design .nd-def { background: #07061a; border: 2px solid #2e2e48; }
+#no-design .nd-glow { left: 150px; top: -120px; width: 500px; height: 360px; border-radius: 50%; background: radial-gradient(circle, #7c4dffaa, #7c4dff00 66%); }
+#no-design .nd-logo { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #7c4dff, #ff4fd8); margin-right: auto; }
+#no-design .nd-gbtn { border-radius: 999px; background: linear-gradient(90deg, #7c4dff, #ff4fd8); box-shadow: 0 0 30px #a24dffaa; }
+#no-design .nd-sm { width: 96px; height: 30px; }
+#no-design .nd-cta { left: 50%; translate: -50% 0; top: 200px; width: 170px; height: 40px; }
+#no-design .nd-gtext { left: 0; right: 0; top: 78px; text-align: center; font-size: 52px; font-weight: 800; letter-spacing: -1px; line-height: 1.1;
+  background: linear-gradient(90deg, #8f7bff, #ff6fe0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#no-design .nd-card { top: 240px; width: 224px; height: 112px; border-radius: 16px; background: #ffffff0d; border: 1px solid #ffffff22; }
+#no-design .nd-card .nd-bar { left: 22px; }
+#no-design .nd-ico { left: 22px; top: 16px; width: 30px; height: 30px; border-radius: 9px; background: #7c4dff; box-shadow: 0 0 16px #7c4dff; }
+#no-design .nd-dim { background: #2a2a38; }
+/* the considered one */
+#no-design .nd-con { background: #f4f2ec; border: 2px solid #f4f2ec; color: #16150f; }
+#no-design .nd-con .nd-nav { border-bottom: 1px solid #d9d5c8; }
+#no-design .nd-word { position: static !important; font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
+#no-design .nd-ink { background: #cfcabb; }
+#no-design .nd-btn { border-radius: 8px; background: #16150f; }
+#no-design .nd-h { left: 34px; top: 100px; font-size: 46px; font-weight: 800; line-height: 1.02; letter-spacing: -1.5px; }
+#no-design .nd-l { left: 34px; }
+#no-design .nd-go { left: 34px; top: 280px; width: 150px; height: 42px; border-radius: 8px; background: #e4572e; }
+#no-design .nd-tab { left: 440px; top: 108px; width: 326px; padding: 0 4px; box-sizing: border-box; border-top: 2px solid #16150f; }
+#no-design .nd-tab p { position: static !important; display: flex !important; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #d9d5c8;
+  font-family: var(--mono); font-size: 22px; }
+#no-design .nd-tab span:first-child { color: #6d6a5e; } #no-design .nd-paid { color: #2e7d4f; } #no-design .nd-due { color: #b93a12; }
+/* markers on the drawings, and the chips that name them */
+#no-design .nd-m { width: 36px; height: 36px; border-radius: 50%; font: 700 22px/36px var(--mono); text-align: center; font-style: normal; color: #fff; z-index: 3; }
+#no-design .nd-bad { background: #c8233f; box-shadow: 0 0 0 4px #ff4d6d44; } #no-design .nd-ok { background: #1b7f48; box-shadow: 0 0 0 4px #3ddc8444; }
+#no-design.is-active .nd-def .nd-m { animation: stampIn .5s var(--e-spring) calc(var(--t0) + var(--i) * var(--stag) + 500ms) both; }
+#no-design .nd-chips { display: flex; flex-wrap: nowrap; gap: 12px; }
+#no-design .nd-chip { display: flex; align-items: center; gap: 8px; font-size: 22px; white-space: nowrap; color: #d8d7e3; }
+#no-design .nd-chip b { width: 34px; height: 34px; border-radius: 50%; font: 700 22px/34px var(--mono); text-align: center; color: #fff; }
+#no-design .nd-cbad b { background: #c8233f; } #no-design .nd-cok b { background: #1b7f48; }
