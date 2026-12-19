@@ -29,6 +29,8 @@ for k, (key, name, sub, path, q) in enumerate(STEPS):
     if k:
         arrows += f'<path d="M{cx - STEP + 84:.0f} {CY} L{cx - 86} {CY}" pathLength="1" data-a="draw" style="--i:{1 + 2 * k}"/>'
 
+marked = arrows.replace('/>', ' marker-end="url(#qp-m)"/>')  # built outside the f-string: Python 3.11 allows no backslash there
+
 STATS = [('#1', 'MTEB multilingual, 70.58', 'Qwen3-Embedding-8B, Jun 2025'),
          ('77.8', 'MMEB-V2, text + images + video', 'Qwen3-VL-Embedding-8B, Jan 2026'),
          ('0.6B · 4B · 8B', 'sizes, Apache 2.0', 'embedding and reranker')]
@@ -39,7 +41,7 @@ SLIDE = kslide(ID, "Embeddings and rerankers", "04 Qwen", "",
     QW + khead('Search and RAG: embed, then rerank', size=72)
     + f'<svg class="ab qp-arr" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0" aria-hidden="true">'
       f'<defs><marker id="qp-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#615ced"/></marker></defs>'
-      f'{arrows.replace("/>", " marker-end=\"url(#qp-m)\"/>")}</svg>\n'
+      + marked + '</svg>\n'
     + nodes + stats
     + src('qwenlm.github.io/blog/qwen3-embedding, 5 Jun 2025 · arXiv 2601.04720 (Qwen3-VL-Embedding and Reranker), Jan 2026'),
     """The quiet workhorses. Qwen3-Embedding turns your documents into vectors, a fast search finds the nearest matches, and Qwen3-Reranker re-scores the top few so the answer is grounded in the right sources.
