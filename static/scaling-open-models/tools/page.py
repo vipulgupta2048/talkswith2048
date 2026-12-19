@@ -24,7 +24,7 @@ HEAD = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scaling open models for any workload</title>
-<meta name="claude:search" content="An 86-slide animated talk deck on open AI models, coding-agent harnesses and what agent work costs in rupees. Dark slides with violet and green accents, bar charts, terminal demo slides and meme cards. Step through with arrow keys or clicks, like a reveal.js or Keynote presentation.">
+<meta name="claude:search" content="A 55-slide animated talk deck on open AI models, coding-agent harnesses, the Qwen model family and what agent work costs in rupees. Dark slides with violet and green accents, bar charts, terminal demo slides and meme cards. Step through with arrow keys or clicks, like a reveal.js or Keynote presentation.">
 <meta name="description" content="Scaling open models for any workload: a hand-coded HTML slide deck by Vipul Gupta, on why open models plus a good harness cost rupees, not dollars. Click or use the arrow keys; speaker notes open with N.">
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin>

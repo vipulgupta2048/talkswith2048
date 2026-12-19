@@ -41,6 +41,7 @@ if 'error' in r:
 if as_json: print(json.dumps(r, indent=1))
 else: print(r['summary'])
 c = r['counts']
+out = (lambda *a: print(*a, file=sys.stderr)) if as_json else print  # keep stdout pure JSON in --json mode
 known = set()
 try:
     for ln in open(known_file):
@@ -50,8 +51,8 @@ except OSError:
     pass
 fixes = [f for f in r['findings'] if f['severity'] == 'fix']
 open_fixes = [f for f in fixes if (f['slide'], f['check']) not in known]
-print('\nSEVERITY  fix %d  metrics %d  soft %d  info %d  (total %d)' % (c.get('fix', 0), c.get('metrics', 0), c.get('soft', 0), c.get('info', 0), len(r['findings'])))
-if known and len(open_fixes) != len(fixes): print('%d fix finding(s) are listed in tools/audit-known.txt and do not fail the run.' % (len(fixes) - len(open_fixes)))
-if r.get('fontsMissing'): print('WARNING: fonts not loaded in headless Chrome: ' + ', '.join(r['fontsMissing']))
+out('\nSEVERITY  fix %d  metrics %d  soft %d  info %d  (total %d)' % (c.get('fix', 0), c.get('metrics', 0), c.get('soft', 0), c.get('info', 0), len(r['findings'])))
+if known and len(open_fixes) != len(fixes): out('%d fix finding(s) are listed in tools/audit-known.txt and do not fail the run.' % (len(fixes) - len(open_fixes)))
+if r.get('fontsMissing'): out('WARNING: fonts not loaded in headless Chrome: ' + ', '.join(r['fontsMissing']))
 sys.exit(1 if open_fixes else 0)
 PY
