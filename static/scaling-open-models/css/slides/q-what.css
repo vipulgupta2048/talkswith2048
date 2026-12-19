@@ -1,0 +1,8 @@
+/* q-what: the mascot in a violet ring on the left, four number tiles on the right */
+#q-what .qs-capy { width: 460px; height: 460px; }
+#q-what .qs-capy img:first-child { border-radius: 50%; box-shadow: 0 0 0 6px #09090b, 0 0 0 10px #615ced, 0 0 90px rgba(97, 92, 237, .5); }
+#q-what .qs-mark { position: absolute; left: -20px; top: -20px; filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .7)); }
+#q-what .qs-tile { height: 224px; border: 2px solid #2e2e38; border-radius: 30px; background: rgba(20, 20, 23, .85); padding: 34px 40px; }
+#q-what .qs-tile:nth-of-type(odd) { border-color: #3b3790; }
+#q-what .qs-big { font-weight: 800; font-size: 84px; line-height: 1; letter-spacing: -3px; color: var(--blue); }
+#q-what .qs-lab { font-size: 30px; color: #b9b8c9; margin-top: 18px; }

@@ -1,0 +1,5 @@
+/* prompts: tighter cards so all four end above the source line; labels at the 22px floor */
+#prompts .kdemo-r { gap: 16px; }
+#prompts .kprompt { padding: 16px 30px 18px; }
+#prompts .kprompt b { font-size: 22px; margin-bottom: 6px; }
+#prompts .kprompt p { line-height: 1.4; }

@@ -1,0 +1,9 @@
+/* act3 (chapter 04, Qwen): the Qwen mark large on the right, its back plate turning slowly, the capybara mascot in front */
+#act3 .sect-text { width: 1000px !important; }
+#act3 .q-big { display: block; filter: drop-shadow(0 0 70px rgba(97, 92, 237, .55)); }
+#act3 .q-plate { transform-origin: 50px 50px; transform-box: view-box; }
+#act3.is-active .q-plate { animation: q-turn 60s linear infinite; }
+@keyframes q-turn { to { transform: rotate(360deg); } }
+#act3 .q-capy { border-radius: 50%; box-shadow: 0 0 0 6px #09090b, 0 0 0 10px #615ced, 0 20px 60px rgba(0, 0, 0, .6); }
+#act3.is-active .q-capy { animation: pop var(--dur) var(--ea-pop) calc(var(--t0) + 6 * var(--stag)) both, q-bob 5s ease-in-out 2.5s infinite; }
+@keyframes q-bob { 50% { translate: 0 -12px; } }

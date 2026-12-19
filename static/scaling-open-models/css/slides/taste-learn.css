@@ -1,0 +1,25 @@
+/* taste-learn: three sessions repeating the same correction (left), signals -> taste.md with confidence bars (right) */
+#taste-learn .tl-lab { font-size: 24px; color: #8b8a99; letter-spacing: 2px; text-transform: uppercase; } #taste-learn .tl-labok { color: var(--green-m); }
+#taste-learn .tl-sess { box-sizing: border-box; width: 700px; height: 104px; display: flex; align-items: center; gap: 22px; padding: 0 28px;
+  border-radius: 22px; background: var(--white); border: 2px solid #2e2e38; }
+#taste-learn .tl-n { font: 24px var(--mono); color: #8b8a99; white-space: nowrap; }
+#taste-learn .tl-say { font-size: 32px; font-weight: 700; background: var(--blue-l); border: 2px solid var(--blue-m); border-radius: 18px 18px 18px 4px; padding: 8px 20px; white-space: nowrap; }
+#taste-learn .tl-sess em { margin-left: auto; font: 700 24px var(--mono); font-style: normal; color: var(--red-m); border: 2px solid var(--red-m); border-radius: 10px; padding: 4px 12px; rotate: -4deg; }
+#taste-learn.is-active .tl-sess em { animation: stampIn .5s var(--e-spring) calc(var(--t0) + var(--i) * var(--stag) + 450ms) both; }
+#taste-learn .tl-sig { display: flex; gap: 18px; }
+#taste-learn .tl-sig span { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; padding: 8px 22px 8px 10px; border-radius: 999px; background: var(--white); border: 2px solid #2e2e38; }
+#taste-learn .tl-sig b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; color: var(--paper); }
+#taste-learn .tl-g { background: var(--green-m); } #taste-learn .tl-r { background: var(--red-m); } #taste-learn .tl-v { background: var(--blue); }
+#taste-learn .tl-arrow { fill: none; stroke: #8d89f7; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#taste-learn .tl-file { box-sizing: border-box; border-radius: 22px; background: #050507; border: 2px solid var(--green-m); box-shadow: 0 0 50px #3ddc8422; padding: 0 30px 18px; }
+#taste-learn .tl-fh { display: flex; align-items: center; gap: 14px; font: 700 28px var(--mono); color: var(--green-m); padding: 18px 0 14px; border-bottom: 2px solid #1f1f26; margin-bottom: 8px; }
+#taste-learn .tl-fh i { width: 22px; height: 28px; border: 2px solid var(--green-m); border-radius: 3px; }
+#taste-learn .tl-fh span { margin-left: auto; font: 400 22px var(--mono); color: #8b8a99; }
+#taste-learn .tl-row { display: grid; grid-template-columns: 180px 1fr 130px 110px; align-items: center; gap: 18px; padding: 11px 0; }
+#taste-learn .tl-row code { font: 22px var(--mono); color: var(--blue); }
+#taste-learn .tl-row span { font-size: 26px; white-space: nowrap; }
+#taste-learn .tl-conf { display: block; height: 14px; border-radius: 7px; background: #23232c; overflow: hidden; }
+#taste-learn .tl-conf i { display: block; height: 100%; border-radius: 7px; background: var(--green-m); transform-origin: left; }
+#taste-learn .tl-row em { font: 22px var(--mono); font-style: normal; text-align: right; }
+#taste-learn .tl-enforced { color: var(--green-m); } #taste-learn .tl-hint { color: #8b8a99; }
+#taste-learn .tl-back { font-size: 26px; color: var(--green-m); }

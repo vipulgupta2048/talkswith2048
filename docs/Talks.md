@@ -15,7 +15,34 @@ From local meetups to global conferences, I've aimed to weave technical concepts
 <details>
   <summary>2026</summary>
 
-2026: Agentic coding, Claude Code workflows, and developer productivity through AI-assisted development.
+2026: Agentic coding, Claude Code workflows, open models and developer productivity through AI-assisted development.
+
+---
+
+### 🚀 GDG Noida Data & GenAI Nexus 8.0: Scaling open models for any workload
+
+#### Scaling open models for any workload: the harness picks the model, not the hype
+
+• 📊 [Slides](https://docs.mixster.dev/scaling-open-models/)  
+• 💻 [Source of the deck](https://github.com/vipulgupta2048/talkswith2048/tree/master/static/scaling-open-models)  
+• 📍 Paytm, Noida, India, 19 December 2026
+
+Four stops in 55 slides. The age of subsidised AI plans is ending, open models got cheap enough to matter, a good harness makes them do real work (tool calls, tool call repair, `/design`, context), and a tour of Qwen from 0.6B to 2.4T with what it really takes to run one on your own laptop. Every number on the slides carries its source and the date it was read.
+
+**Highlight:** a live Command Code demo that fixes a failing test on DeepSeek V4.1 Flash (about 27 paise a run in rehearsal), and a slide that reads a model name part by part so nobody has to nod along to "35B-A3B".
+
+<details open>
+  <summary>From the deck</summary>
+
+![Title slide: Scaling open models for any workload, the harness picks the model, not the hype](./img/scaling-open-models/cover.webp)
+
+|                                                                                                   |                                                                                                   |
+| :-----------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: |
+| ![Open-weight share of OpenRouter tokens grew from 31% to 78%](./img/scaling-open-models/stat-78.webp) | ![Rupees per million output tokens, from DeepSeek V4.1 Flash to GPT-6.3 Astra](./img/scaling-open-models/price-bars.webp) |
+| ![What a harness is: loop, tools, repair, context, design and taste around the model](./img/scaling-open-models/harness-ring.webp) | ![What tool call repair is: fix the shape before the call runs](./img/scaling-open-models/tool-repair-how.webp) |
+| ![How to read a model name: Qwen, 4, 35B, A3B](./img/scaling-open-models/q-name.webp) | ![The catch is RAM: what Qwen4-35B-A3B needs on a laptop](./img/scaling-open-models/ram.webp) |
+
+</details>
 
 ---
 

@@ -1,0 +1,21 @@
+/* ctx-compact: two context bars. Top: tool output fills the window into the red tail. Bottom: compacted at the 50% line. */
+#ctx-compact .cx-lab { font-size: 24px; color: #8b8a99; letter-spacing: 2px; text-transform: uppercase; }
+#ctx-compact .cx-ok { color: var(--green-m); }
+#ctx-compact .cx-warn { font-size: 24px; color: var(--red-m); text-align: right; }
+#ctx-compact .cx-bar { display: flex; gap: 4px; height: 88px; padding: 6px; box-sizing: border-box; border-radius: 18px; background: #050507; border: 2px solid #2e2e38; }
+#ctx-compact .cx-s { min-width: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; transform-origin: left center; }
+#ctx-compact .cx-s b { font: 700 22px var(--mono); color: #fff; }
+#ctx-compact .cx-sys { background: var(--blue-m); }
+#ctx-compact .cx-tool { background: #3a3a46; }
+#ctx-compact .cx-now { background: var(--green-m); } #ctx-compact .cx-now b { color: var(--paper); }
+#ctx-compact .cx-gone { border: 2px dashed #6f6e7d; background: transparent; } #ctx-compact .cx-gone b { color: #8b8a99; }
+#ctx-compact .cx-free { min-width: 0; }
+#ctx-compact .cx-zone { position: absolute; top: -2px; bottom: -2px; right: -2px; width: 10%; border-radius: 0 18px 18px 0; border: 3px solid var(--red-m);
+  background: repeating-linear-gradient(135deg, #ff4d6d33 0 12px, transparent 12px 24px); pointer-events: none; }
+#ctx-compact .cx-mark { width: 4px; height: 120px; background: var(--green-m); border-radius: 2px; box-shadow: 0 0 20px var(--green-m); }
+#ctx-compact .cx-note { font-size: 24px; color: var(--green-m); text-align: center; }
+#ctx-compact .cx-gn { color: #b9b8c9; text-align: left; }
+#ctx-compact .cx-line { font-size: 40px; }
+/* the oldest tool results leave: they shrink into the dashed slot */
+#ctx-compact.is-active .cx-gone { animation: cx-drop 1.2s var(--e-inout) 1.6s both; }
+@keyframes cx-drop { from { flex-grow: 44; background: #3a3a46; border-color: transparent; } 40% { flex-grow: 44; background: #3a3a46; } }

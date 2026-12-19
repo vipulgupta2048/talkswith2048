@@ -1,0 +1,9 @@
+/* q-cc-price: output price bars per Qwen model, input and cached input as a note */
+#q-cc-price .cp-row { display: flex; align-items: center; gap: 24px; height: 64px; }
+#q-cc-price .cp-l { width: 380px; flex: none; text-align: right; font-weight: 700; font-size: 32px; white-space: nowrap; }
+#q-cc-price .cp-b { display: block; height: 52px; border-radius: 12px; flex: none; background: #3a3a44; transform-origin: left center; }
+#q-cc-price .cp-flash .cp-b { background: linear-gradient(90deg, #22a35d, var(--green-m)); }
+#q-cc-price .cp-max .cp-b { background: linear-gradient(90deg, var(--blue-m), var(--blue)); box-shadow: var(--violet-glow); }
+#q-cc-price .cp-max .cp-l { color: var(--blue); }
+#q-cc-price .cp-v { font-family: var(--mono); font-weight: 700; font-size: 32px; white-space: nowrap; }
+#q-cc-price .cp-n { font-family: var(--mono); font-size: 22px; color: #8b8a99; white-space: nowrap; }

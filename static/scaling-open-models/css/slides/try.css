@@ -1,0 +1,2 @@
+/* try: the blank lines in the terminal separate the three groups */
+#try .kterm .tl:empty { height: .7em; }

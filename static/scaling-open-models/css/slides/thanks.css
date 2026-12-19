@@ -1,0 +1,5 @@
+#thanks .tq-frame { background: #ffffff; border: 3px solid var(--blue-m); box-shadow: 0 0 80px rgba(97, 92, 237, .35); }
+#thanks .tq-frame img { image-rendering: pixelated; }
+#thanks .tq-text { display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+#thanks .tq-text h1 { margin: 0; line-height: 1; }
+#thanks .tq-text .lede { margin: 0; font-size: 40px; color: #d8d7e0; }

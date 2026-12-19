@@ -1,0 +1,13 @@
+/* q-retrieval: a six-step retrieval pipeline; the two Qwen steps carry the mark; three results under it */
+#q-retrieval .qp-arr { pointer-events: none; }
+#q-retrieval .qp-arr path { fill: none; stroke: #615ced; stroke-width: 4; }
+#q-retrieval .qp-n { width: 270px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#q-retrieval .qp-c { width: 140px; height: 140px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #1b1b22; border: 2px solid #34343f; }
+#q-retrieval .qp-q .qp-c { background: radial-gradient(circle at 35% 30%, #8a83f5, #4d3fd0); border-color: #8d89f7; box-shadow: 0 0 50px rgba(97, 92, 237, .6); }
+#q-retrieval .qp-n b { font-size: 32px; margin-top: 18px; white-space: nowrap; }
+#q-retrieval .qp-q b { color: var(--blue); }
+#q-retrieval .qp-n span { font-family: var(--mono); font-size: 22px; color: #b9b8c9; margin-top: 6px; white-space: nowrap; }
+#q-retrieval .qp-s { border-left: 4px solid var(--blue-m); padding: 4px 0 4px 26px; }
+#q-retrieval .qp-b { font-weight: 800; font-size: 64px; line-height: 1; letter-spacing: -2px; color: var(--blue); }
+#q-retrieval .qp-l { font-size: 28px; margin-top: 12px; }
+#q-retrieval .qp-m { font-family: var(--mono); font-size: 22px; color: #8b8a99; margin-top: 6px; }

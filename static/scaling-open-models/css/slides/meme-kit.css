@@ -1,0 +1,3 @@
+/* meme-kit: captions at the 22px floor, shorter thumbs so the grid sits clear of the subline and the page number */
+#meme-kit .mk-c img { height: 150px; }
+#meme-kit .mk-c figcaption { font-size: 22px; line-height: 1.25; }

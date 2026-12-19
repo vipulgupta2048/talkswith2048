@@ -1,0 +1,47 @@
+/* cover */
+.sweep { position: absolute; left: 0; top: 0; width: 300px; height: 1080px; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(97,92,237,.45), transparent); opacity: 0; }
+.is-active .sweep { animation: sweep 1.1s var(--e-inout) 1.4s both; }
+@keyframes sweep { 0% { transform: translateX(-320px) skewX(-12deg); opacity: 1; } 100% { transform: translateX(2100px) skewX(-12deg); opacity: 1; } }
+#cover h1 { font-size: 132px; letter-spacing: -3px; }
+#cover .lede { font-size: 48px; color: #b9b8c9; }
+#cover .byline { font-size: 32px; }
+#cover .sl { color: var(--blue-m); padding: 0 10px; }
+#cover .rt-chip { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 26px 10px; border-radius: 22px; }
+#cover .rt-chip b { font-family: var(--mono); font-size: 30px; }
+#cover .rt-chip span { font-weight: 500; font-size: 22px; opacity: .85; }
+/* router motion: lanes draw in, then packets run the lanes. Rest state: lanes drawn, no packets. */
+#cover .pkt { opacity: 0; offset-rotate: 0deg; }
+.is-active #cover .lane, #cover.is-active .lane { stroke-dasharray: 1; animation: draw .9s var(--e-drawer) calc(1.2s + var(--k) * 180ms) both; }
+#cover.is-active .pkt { animation: pkt 2.4s var(--e-inout) calc(2.4s + var(--k) * 500ms) infinite; }
+@keyframes pkt { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+#cover .ring-spin { transform-box: view-box; transform-origin: 190px 330px; }
+#cover.is-active .ring-spin { animation: spin 18s linear infinite; }
+body.no-motion #cover .pkt { animation: none; opacity: 0; }
+
+/* cover motion v2: a prompt drops into the harness, the ring flashes, lanes route it, tiers spring in. Rest state = all drawn. */
+#cover .cv-dots { position: absolute; inset: 48px; border-radius: 40px; pointer-events: none;
+  background-image: radial-gradient(rgba(141, 137, 247, .22) 1.6px, transparent 1.8px); background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 72% 55%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 72% 55%, #000 0%, transparent 75%); }
+#cover.is-active .cv-dots { animation: cv-dots-in 1.6s ease-out .2s both, cv-drift 24s linear 1.8s infinite; }
+@keyframes cv-dots-in { from { opacity: 0; transform: scale(1.06); } }
+@keyframes cv-drift { to { background-position: 44px 44px; } }
+#cover .core, #cover .flash { transform-box: fill-box; transform-origin: center; }
+#cover.is-active .core { animation: cv-core .7s cubic-bezier(.3, 1.5, .5, 1) .6s both, cv-breathe 3.2s ease-in-out 2.6s infinite; }
+@keyframes cv-core { from { transform: scale(.4); opacity: 0; } }
+@keyframes cv-breathe { 50% { transform: scale(1.04); } }
+#cover .flash { opacity: 0; }
+#cover.is-active .flash { animation: cv-flash .9s ease-out 1.55s both; }
+@keyframes cv-flash { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
+#cover .feed { opacity: .55; }
+#cover.is-active .feed { animation: cv-feed .5s ease-out .9s both; }
+@keyframes cv-feed { from { opacity: 0; } }
+#cover .drop { opacity: 0; }
+#cover.is-active .drop { animation: cv-drop .6s cubic-bezier(.5, 0, .9, .4) 1s both; }
+@keyframes cv-drop { 0% { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } 95% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+#cover.is-active .lane { animation-delay: calc(1.75s + var(--k) * 220ms) !important; }
+#cover.is-active .pkt { animation-delay: calc(2.9s + var(--k) * 500ms) !important; }
+#cover.is-active .rt-chip { animation: cv-chip .7s cubic-bezier(.3, 1.7, .5, 1) calc(2.35s + var(--k) * 220ms) both; }
+@keyframes cv-chip { from { transform: translateX(-40px) scale(.6); opacity: 0; } }
+body.no-motion #cover .drop, body.no-motion #cover .flash { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #cover .cv-dots, #cover .core { animation: none !important; } }

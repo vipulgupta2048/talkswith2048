@@ -1,0 +1,5 @@
+/* the orbit is cut into arcs between the nodes: march the dashes instead of spinning the (now broken) ellipse */
+#harness-ring .hr-orbit { animation: hr-march 1.6s linear infinite; transform: none; }
+@keyframes hr-march { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { #harness-ring .hr-orbit { animation: none; } }
+#harness-ring .hr-core span { opacity: 1; color: #fff; }

@@ -1,0 +1,12 @@
+#q-name .qn-name { display: flex; justify-content: center; align-items: baseline; gap: 6px; margin: 0;
+  font-family: var(--mono); font-weight: 700; font-size: 156px; line-height: 1.15; letter-spacing: -4px; }
+#q-name .qn-name b { color: #4a4a58; font-weight: 400; }
+#q-name .c1 { color: var(--blue); } #q-name .c2 { color: #c7a8ff; } #q-name .c3 { color: var(--yellow-m); } #q-name .c4 { color: var(--green-m); }
+#q-name .qn-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+#q-name .qn-card { border: 2px solid #2e2e38; border-top-width: 6px; border-radius: 22px; background: rgba(20, 20, 23, .88); padding: 22px 26px; }
+#q-name .qn-card.c1 { border-top-color: var(--blue); } #q-name .qn-card.c2 { border-top-color: #c7a8ff; }
+#q-name .qn-card.c3 { border-top-color: var(--yellow-m); } #q-name .qn-card.c4 { border-top-color: var(--green-m); }
+#q-name .qn-tag { font-family: var(--mono); font-weight: 700; font-size: 34px; margin: 0; }
+#q-name .qn-t { font-weight: 800; font-size: 34px; color: #f2f1ee; margin: 6px 0 4px; }
+#q-name .qn-l { font-size: 24px; line-height: 1.3; color: #b9b8c9; margin: 0; text-wrap: balance; }
+#q-name .qn-foot { font-size: 26px; color: #b9b8c9; text-align: center; margin: 0; }

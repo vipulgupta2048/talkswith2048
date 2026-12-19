@@ -1,0 +1,19 @@
+/* q-tiers: the Qwen mark forks into two cards, open weights and API tiers */
+#q-tiers .qt-hub { filter: drop-shadow(0 0 30px rgba(97, 92, 237, .7)); }
+#q-tiers .qt-fork { pointer-events: none; }
+#q-tiers .qt-fork path { fill: none; stroke: var(--blue-m); stroke-width: 4; stroke-linecap: round; }
+#q-tiers .qt-card { height: 420px; border: 2px solid #2e2e38; border-radius: 30px; background: rgba(20, 20, 23, .9); padding: 30px 40px; }
+#q-tiers .qt-api { border-color: var(--blue-m); box-shadow: var(--violet-glow); }
+#q-tiers .qt-h { display: flex; align-items: center; gap: 24px; margin-bottom: 26px; }
+#q-tiers .qt-h svg { flex: none; }
+#q-tiers .qt-h h3 { font-size: 46px; line-height: 1.05; }
+#q-tiers .qt-h p { font-family: var(--mono); font-size: 24px; color: var(--blue); margin-top: 6px; }
+#q-tiers .qt-run { display: flex; flex-wrap: wrap; gap: 14px; }
+#q-tiers .qt-run span { font-family: var(--mono); font-size: 28px; padding: 12px 22px; border-radius: 16px; background: #1b1b22; border: 2px solid #2e2e38; }
+#q-tiers .qt-foot { position: absolute; left: 40px; right: 40px; bottom: 28px; font-family: var(--mono); font-size: 24px; color: #b9b8c9; }
+#q-tiers .qt-api .qt-foot { color: var(--green-m); }
+#q-tiers .qt-tier { display: grid; grid-template-columns: 124px 240px 1fr; align-items: center; height: 58px; padding: 0 22px; margin-bottom: 8px;
+  border-radius: 16px; background: #1b1b22; border: 2px solid #2e2e38; }
+#q-tiers .qt-tier b { font-size: 34px; } #q-tiers .qt-tier code { font-family: var(--mono); font-size: 24px; color: var(--blue); }
+#q-tiers .qt-tier span { font-size: 26px; color: #b9b8c9; white-space: nowrap; }
+#q-tiers .qt-max { border-color: var(--blue-m); }
