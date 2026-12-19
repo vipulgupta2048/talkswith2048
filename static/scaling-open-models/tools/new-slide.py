@@ -64,14 +64,14 @@ def main():
             sys.exit(f'new-slide: no slide with id {a.after!r} (--after)')
         lo = ex[k][0]
         hi = ex[k + 1][0] if k + 1 < len(ex) else lo + 20
-        act = a.act or ex[k][3] or 1
+        act = a.act if a.act is not None else (ex[k][3] or 1)
         if hi - lo < 2:
             sys.exit(f'new-slide: no free number between {ex[k][1]} and {ex[k + 1][1]}. Rename a few files to open a gap '
                      f'(for example +100 on everything after {a.after}), then run this again.')
         num = lo + 10 if hi - lo >= 20 else lo + (hi - lo) // 2
     else:
         num = (ex[-1][0] + 10) if ex else 100
-        act = a.act or (ex[-1][3] if ex else 1) or 1
+        act = a.act if a.act is not None else ((ex[-1][3] if ex else 1) or 1)
     if not 1 <= act <= 5:
         sys.exit('new-slide: --act must be 1 to 5')
     title = a.title or a.id.replace('-', ' ').capitalize()
